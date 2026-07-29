@@ -12,6 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
 export default function Layout() {
     const { pathname } = useLocation();
     const lenisRef = useRef(null);
+    const transitionRef = useRef(null);
 
     useEffect(() => {
         const lenis = new Lenis({
@@ -65,8 +66,24 @@ export default function Layout() {
         return () => ctx.revert();
     }, [pathname]);
 
+    useEffect(() => {
+        const el = transitionRef.current;
+        if (!el) return;
+
+        const ctx = gsap.context(() => {
+            const tl = gsap.timeline({ defaults: { ease: 'power3.inOut' } });
+            tl.fromTo(el,
+                { opacity: 1, scaleY: 1 },
+                { opacity: 0, scaleY: 0, duration: 0.6, transformOrigin: 'top center' }
+            );
+        });
+
+        return () => ctx.revert();
+    }, [pathname]);
+
     return (
         <>
+            <div ref={transitionRef} className="page-transition" />
             <Navbar />
             <Outlet />
             <Footer />

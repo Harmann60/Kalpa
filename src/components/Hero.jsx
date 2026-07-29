@@ -8,23 +8,33 @@ export default function Hero() {
         const ctx = gsap.context(() => {
             const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-            tl.fromTo('.hero-title',
-                { opacity: 0, y: 60, scale: 0.95 },
-                { opacity: 1, y: 0, scale: 1, duration: 1.2 }
+            tl.fromTo('.hero-video',
+                { scale: 1.12, filter: 'brightness(1.4)' },
+                { scale: 1, filter: 'brightness(1)', duration: 1.8, ease: 'power2.out' }
             )
-            .fromTo('.hero-tagline',
-                { opacity: 0, y: 30 },
-                { opacity: 1, y: 0, duration: 0.8 },
-                '-=0.5'
+            .fromTo('.hero-overlay',
+                { opacity: 0 },
+                { opacity: 1, duration: 1.2 },
+                '-=1.2'
             )
-            .fromTo('.hero-subtitle',
-                { opacity: 0, y: 25 },
-                { opacity: 1, y: 0, duration: 0.8 },
+            .fromTo('.hero-title',
+                { opacity: 0, y: 80, scale: 0.92, clipPath: 'inset(0 0 100% 0)' },
+                { opacity: 1, y: 0, scale: 1, clipPath: 'inset(0 0 0% 0)', duration: 1.3 },
                 '-=0.4'
             )
+            .fromTo('.hero-tagline',
+                { opacity: 0, y: 30, rotateX: -15 },
+                { opacity: 1, y: 0, rotateX: 0, duration: 0.8 },
+                '-=0.4'
+            )
+            .fromTo('.hero-subtitle',
+                { opacity: 0, y: 20 },
+                { opacity: 1, y: 0, duration: 0.8 },
+                '-=0.3'
+            )
             .fromTo('.hero-scroll-cue',
-                { opacity: 0 },
-                { opacity: 1, duration: 1 },
+                { opacity: 0, y: 10 },
+                { opacity: 1, y: 0, duration: 0.8 },
                 '-=0.2'
             );
 

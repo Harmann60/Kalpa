@@ -1,4 +1,7 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Hero from '../components/Hero';
 import QuickInfoBar from '../components/QuickInfoBar';
 import Marquee from '../components/Marquee';
@@ -8,6 +11,45 @@ import Experiences from '../components/Experiences';
 import Events from '../components/Events';
 import Accommodations from '../components/Accommodations';
 import Testimonials from '../components/Testimonials';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const stats = [
+  { value: 2960, suffix: 'm', label: 'Elevation' },
+  { value: 300, suffix: '+', label: 'Sunny Days / Year' },
+  { value: 12, suffix: '+', label: 'Ancient Temples' },
+];
+
+function StatCounter({ stat, index }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const ctx = gsap.context(() => {
+      const obj = { val: 0 };
+      gsap.to(obj, {
+        val: stat.value,
+        duration: 1.5,
+        delay: index * 0.15 + 0.2,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 90%',
+          once: true,
+        },
+        onUpdate: () => {
+          el.textContent = Math.round(obj.val) + stat.suffix;
+        },
+      });
+    });
+
+    return () => ctx.revert();
+  }, [stat, index]);
+
+  return <span className="editorial-stat__number" ref={ref}>0</span>;
+}
 
 export default function HomePage() {
     return (
@@ -34,18 +76,12 @@ export default function HomePage() {
                                     hospitality that no luxury hotel can replicate.
                                 </p>
                                 <div className="editorial-intro__stats">
-                                    <div className="editorial-stat">
-                                        <span className="editorial-stat__number">2,960m</span>
-                                        <span className="editorial-stat__label">Elevation</span>
-                                    </div>
-                                    <div className="editorial-stat">
-                                        <span className="editorial-stat__number">300+</span>
-                                        <span className="editorial-stat__label">Sunny Days / Year</span>
-                                    </div>
-                                    <div className="editorial-stat">
-                                        <span className="editorial-stat__number">12+</span>
-                                        <span className="editorial-stat__label">Ancient Temples</span>
-                                    </div>
+                                    {stats.map((stat, i) => (
+                                      <div className="editorial-stat" key={stat.label}>
+                                        <StatCounter stat={stat} index={i} />
+                                        <span className="editorial-stat__label">{stat.label}</span>
+                                      </div>
+                                    ))}
                                 </div>
                             </div>
                             <div className="editorial-intro__visual">
