@@ -544,6 +544,15 @@ h3 {
   text-shadow: none;
 }
 
+.gallery-overlay .card-tag {
+  color: var(--accent-primary);
+  text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+}
+
+.gallery-overlay .gallery-title {
+  text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+
 .card-title {
   font-size: 1.4rem;
   margin-bottom: 0.5rem;
@@ -613,6 +622,7 @@ h3 {
   font-size: 2rem;
   margin-bottom: 0.5rem;
   text-shadow: none;
+  color: #fff;
 }
 
 .gallery-desc {
