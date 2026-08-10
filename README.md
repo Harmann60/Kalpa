@@ -4,10 +4,6 @@
 
 ### A premium digital experience for Kalpa — a Himalayan village frozen in time, alive with myth.
 
-<<<<<<< HEAD
-=======
-
->>>>>>> 642e2e5 (Improved Readme)
 
 </div>
 
