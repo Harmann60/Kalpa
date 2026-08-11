@@ -18,7 +18,7 @@ export default function Experiences() {
                     {experiencesData.map((dest) => (
                         <Link
                             key={dest.id}
-                            to={`/experience/${dest.id}`}
+                            to={`/experiences/${dest.id}`}
                             className={`gallery-grid-item ${dest.itemClass}`}
                             style={{ textDecoration: 'none' }}
                         >

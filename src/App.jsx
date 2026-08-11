@@ -23,7 +23,7 @@ function App() {
                     <Route path="/faq" element={<FAQPage />} />
                     <Route path="/planning" element={<PlanningPage />} />
                     <Route path="/contact" element={<ContactPage />} />
-                    <Route path="/experience/:id" element={<ExperienceDetailPage />} />
+                    <Route path="/experiences/:id" element={<ExperienceDetailPage />} />
                 </Route>
             </Routes>
         </BrowserRouter>
