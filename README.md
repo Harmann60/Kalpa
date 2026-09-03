@@ -193,6 +193,4 @@ This project is private and proprietary.
 
 **Built with ❤️ for the mountains of Kinnaur**
 
-[www.kalpa-tourism.vercel.app](https://kalpa-tourism.vercel.app)
-
 </div>
