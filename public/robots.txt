@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kalpa-tourism.vercel.app/sitemap.xml
+Sitemap: https://kalpa-tau.vercel.app/sitemap.xml

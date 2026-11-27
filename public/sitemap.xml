@@ -1,62 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://kalpa-tourism.vercel.app/</loc>
+    <loc>https://kalpa-tau.vercel.app/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://kalpa-tourism.vercel.app/experiences</loc>
+    <loc>https://kalpa-tau.vercel.app/experiences</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://kalpa-tourism.vercel.app/experiences/chakka-meadows</loc>
+    <loc>https://kalpa-tau.vercel.app/experiences/chakka-meadows</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kalpa-tourism.vercel.app/experiences/roghi-cliff</loc>
+    <loc>https://kalpa-tau.vercel.app/experiences/roghi-cliff</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kalpa-tourism.vercel.app/experiences/roghi-village</loc>
+    <loc>https://kalpa-tau.vercel.app/experiences/roghi-village</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kalpa-tourism.vercel.app/experiences/narayan-nagini-temple</loc>
+    <loc>https://kalpa-tau.vercel.app/experiences/narayan-nagini-temple</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kalpa-tourism.vercel.app/events</loc>
+    <loc>https://kalpa-tau.vercel.app/events</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kalpa-tourism.vercel.app/stays</loc>
+    <loc>https://kalpa-tau.vercel.app/stays</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://kalpa-tourism.vercel.app/reviews</loc>
+    <loc>https://kalpa-tau.vercel.app/reviews</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kalpa-tourism.vercel.app/faq</loc>
+    <loc>https://kalpa-tau.vercel.app/faq</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://kalpa-tourism.vercel.app/planning</loc>
+    <loc>https://kalpa-tau.vercel.app/planning</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kalpa-tourism.vercel.app/contact</loc>
+    <loc>https://kalpa-tau.vercel.app/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
