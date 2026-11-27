@@ -8,6 +8,7 @@ import Marquee from '../components/Marquee';
 import SectionDivider from '../components/SectionDivider';
 import ScrollReveal from '../components/ScrollReveal';
 import Experiences from '../components/Experiences';
+import KalpaMapExplorer from '../components/KalpaMapExplorer';
 import Events from '../components/Events';
 import Accommodations from '../components/Accommodations';
 import Testimonials from '../components/Testimonials';
@@ -112,6 +113,8 @@ export default function HomePage() {
 
             <Experiences />
 
+            <KalpaMapExplorer />
+
             <SectionDivider label="Seasonal" />
 
             <Events />
@@ -136,7 +139,8 @@ export default function HomePage() {
                                     we'll help you plan every detail of your Himalayan escape.
                                 </p>
                                 <div className="editorial-cta__buttons">
-                                    <Link to="/planning" className="btn-primary">Travel Info</Link>
+                                    <Link to="/planning#itinerary-builder" className="btn-primary">Build Your Itinerary</Link>
+                                    <Link to="/planning" className="btn-outline">Travel Info</Link>
                                     <Link to="/contact" className="btn-outline">Get in Touch</Link>
                                 </div>
                             </div>

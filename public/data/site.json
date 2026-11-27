@@ -10,37 +10,100 @@
     {
       "id": 1,
       "name": "Ananya S.",
+      "origin": "Bengaluru",
+      "season": "May",
+      "rating": 5,
       "tripType": "Family Trip",
-      "quote": "The planning section made our route and weather prep easy. Kalpa was magical and stress-free."
+      "quote": "The planning section made our route and weather prep easy. Waking up to Kinner Kailash glowing pink from Kalpa was unforgettable."
     },
     {
       "id": 2,
       "name": "Raghav M.",
+      "origin": "New Delhi",
+      "season": "October",
+      "rating": 5,
       "tripType": "Backpacking",
-      "quote": "Used the stay filters, picked a hostel in minutes, and had instant contact details for local support."
+      "quote": "Used the stay filters, picked Zostel Kalpa in minutes, and hiked Chakka Meadows the next morning under crystal-clear autumn skies."
     },
     {
       "id": 3,
       "name": "Lea T.",
+      "origin": "Zurich",
+      "season": "September",
+      "rating": 5,
       "tripType": "International Traveler",
-      "quote": "Clear permit information and map links were exactly what I needed before heading to Kinnaur."
+      "quote": "Clear permit guidance and Reckong Peo transport tips were exactly what I needed before heading along NH5 into Kinnaur."
+    },
+    {
+      "id": 4,
+      "name": "Vikram & Meera",
+      "origin": "Chandigarh",
+      "season": "April",
+      "rating": 5,
+      "tripType": "Couple Getaway",
+      "quote": "Walking through Roghi Village during apple blossom season felt worlds away from crowded hill stations. Warm hosts and peaceful trails."
+    },
+    {
+      "id": 5,
+      "name": "Kabir D.",
+      "origin": "Mumbai",
+      "season": "November",
+      "rating": 5,
+      "tripType": "Photography",
+      "quote": "Roghi Cliff at golden hour and the carved deodar panels at Narayan-Nagini Temple made this the best mountain trip of my year."
+    },
+    {
+      "id": 6,
+      "name": "Sana K.",
+      "origin": "Pune",
+      "season": "June",
+      "rating": 4,
+      "tripType": "Solo Traveler",
+      "quote": "Safe, welcoming homestays with home-cooked Kinnauri food. Taking an extra day to acclimatize before Chakka Meadows really helped."
     }
   ],
   "faqs": [
     {
       "id": 1,
+      "category": "Bookings",
       "question": "Can I directly book stays from this website?",
-      "answer": "You can view prices, availability, and open verified partner booking pages. You can also send an inquiry from this site."
+      "answer": "You can compare prices, ratings, and availability, open verified partner booking pages, or send a pre-filled inquiry to our travel desk with your preferred stay."
     },
     {
       "id": 2,
-      "question": "What is your cancellation/refund policy?",
-      "answer": "Cancellation and refund policies are set by each stay provider. Please review the provider's terms before confirming payment."
+      "category": "Bookings",
+      "question": "What is your cancellation and refund policy?",
+      "answer": "Cancellation and refund policies are set by each stay provider (Booking.com, Airbnb, Zostel, or individual homestays). Always review the provider's terms before confirming payment."
     },
     {
       "id": 3,
-      "question": "Do international travelers need permits?",
-      "answer": "No permit is needed for Kalpa itself. An Inner Line Permit may be required for travel beyond Reckong Peo towards restricted border areas."
+      "category": "Permits",
+      "question": "Do Indian or international travelers need permits for Kalpa?",
+      "answer": "Indian citizens do not need any permit for Kalpa or Kinnaur. Foreign nationals do not need a permit for Kalpa itself, but require an Inner Line Permit (ILP) beyond Reckong Peo toward Sumdo and Spiti Valley—obtainable at the SDM office in Reckong Peo."
+    },
+    {
+      "id": 4,
+      "category": "Health & Altitude",
+      "question": "Will I feel altitude sickness at 2,960 metres?",
+      "answer": "Kalpa sits at 2,960m—mild shortness of breath on steep climbs is normal on day one. Coming via Shimla on NH5 allows gradual acclimatization. Hydrate well, avoid alcohol the first night, and rest a full day before hiking Chakka Meadows (3,800m)."
+    },
+    {
+      "id": 5,
+      "category": "Logistics",
+      "question": "How is mobile network, Wi-Fi, and ATM availability?",
+      "answer": "Jio and Airtel 4G work reliably across Kalpa and Reckong Peo, and most hotels/homestays offer Wi-Fi. ATMs are available in Reckong Peo (10 km away), though they can occasionally run out of cash—carry sufficient cash from Shimla."
+    },
+    {
+      "id": 6,
+      "category": "Logistics",
+      "question": "When is the road to Kalpa open and safe to drive?",
+      "answer": "NH5 from Shimla via Narkanda and Rampur is open almost year-round. Peak clarity is April–June and September–November. During July–August monsoon rains, check BRO/HP Police road advisories for landslides; in Jan–Feb, snow chains may be needed above Reckong Peo."
+    },
+    {
+      "id": 7,
+      "category": "Safety",
+      "question": "Is Kalpa suitable for solo travelers and families?",
+      "answer": "Yes—Kinnauri hospitality is famously warm and safe for solo travelers and families alike. Stick to daylight hours for mountain drives, stay behind safety railings at Roghi Cliff, and ask locals before photographing village ceremonies."
     }
   ]
 }

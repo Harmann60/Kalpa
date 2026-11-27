@@ -1,26 +1,42 @@
 [
   {
     "id": 1,
-    "date": "Jan-Feb",
-    "month": "",
+    "date": "Jan–Feb",
+    "month": "Winter",
+    "location": "Kalpa & Roghi",
+    "highlight": "Sacred Ritual",
     "title": "Sazo & Phagul",
-    "desc": "The spring-arrival ritual cycle. Palanquins of village gods are laid open, temple doors closed — the deities departing for a short rest while villagers clean and polish temple floors.",
+    "desc": "The spring-arrival ritual cycle. Palanquins of village gods are laid open and temple doors close as the deities depart for rest while villagers cleanse the courtyards.",
     "image": "https://images.unsplash.com/photo-1544256718-3baf2e4c47bb?q=80&w=800&auto=format&fit=crop"
   },
   {
     "id": 2,
-    "date": "5-7 Days",
-    "month": "",
+    "date": "5–7 Days",
+    "month": "Spring",
+    "location": "Santang Temple, Kalpa",
+    "highlight": "Masked Dance",
     "title": "Raulane Festival",
-    "desc": "At Kalpa's Santang deity temple, men dressed as Sauni spirits in red gacchi masks dance ritualistic forms to seek blessings for prosperity. Dates shift with the local tantric calendar.",
+    "desc": "At Kalpa's Santang deity temple, men dressed as Sauni spirits in red gacchi masks dance ritualistic forms to seek blessings for prosperity. Dates shift with the local calendar.",
     "image": "https://images.unsplash.com/photo-1533422902776-563b784a32c2?q=80&w=800&auto=format&fit=crop"
   },
   {
     "id": 3,
-    "date": "Oct 30-31",
-    "month": "",
+    "date": "Sep–Oct",
+    "month": "Autumn",
+    "location": "Kalpa Orchards & Villages",
+    "highlight": "Harvest & Blooms",
+    "title": "Fulaich & Apple Harvest",
+    "desc": "Kinnaur's festival of flowers meets peak Royal Delicious apple harvest. Villagers gather alpine blooms from high ridges while orchards glow crimson under crisp autumn skies.",
+    "image": "/asset/roghivillage.jpeg"
+  },
+  {
+    "id": 4,
+    "date": "Oct 30–31",
+    "month": "Autumn",
+    "location": "Reckong Peo",
+    "highlight": "Folk Arts",
     "title": "National Tribal Festival",
-    "desc": "Kinnaur's most outsider-accessible cultural showcase — folk dances, intricate wood carvings, woven textiles, and tribal handicrafts from across the district.",
+    "desc": "Kinnaur's most outsider-accessible cultural showcase — folk dances, intricate wood carvings, handloom textiles, and traditional music from across the district.",
     "image": "https://images.unsplash.com/photo-1514222709107-a180c68d72b4?q=80&w=800&auto=format&fit=crop"
   }
 ]

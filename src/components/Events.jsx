@@ -15,11 +15,13 @@ export default function Events() {
 
                 <div className="events-grid">
                     {eventsData.map((event) => (
-                        <EventCard 
+                        <EventCard
                             key={event.id}
                             image={event.image}
                             date={event.date}
                             month={event.month}
+                            location={event.location}
+                            highlight={event.highlight}
                             title={event.title}
                             desc={event.desc}
                         />

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 
 export default function Hero() {
@@ -62,6 +63,7 @@ export default function Hero() {
                 loop
                 muted
                 playsInline
+                preload="metadata"
                 poster="/asset/kalpabg.jpg"
                 className="hero-video"
             >
@@ -72,6 +74,10 @@ export default function Hero() {
                 <h1 className="hero-title">KALPA</h1>
                 <p className="hero-tagline">2,960m above sea level</p>
                 <p className="hero-subtitle">Where the sacred Kinner Kailash touches the sky.</p>
+                <div className="hero-cta-row">
+                    <Link to="/experiences" className="btn-primary">Explore Guides</Link>
+                    <Link to="/planning#itinerary-builder" className="btn-outline hero-btn-light">Build Itinerary</Link>
+                </div>
             </div>
             <div className="hero-scroll-cue">
                 <div className="hero-scroll-cue__line" />

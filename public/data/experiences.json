@@ -6,7 +6,7 @@
     "title": "Chakka Meadows Hike",
     "desc": "A day hike through spruce forests and stream-side trails to high-altitude meadows above Kalpa.",
     "image": "/asset/chakka-trek.webp",
-    "heroImage": "https://images.unsplash.com/photo-1505691938895-1758d7bef511?q=80&w=1600&auto=format&fit=crop",
+    "heroImage": "/asset/aboutkalpa.png",
     "tagline": "Walk out of Kalpa village and climb to rolling high-altitude meadows beneath the Kinner Kailash wall.",
     "overview": "Chakka Meadows sits around 3,800m directly above Kalpa village in Kinnaur. A stream-side trail climbs through the fields of Chini villagers and past centuries-old spruce and cedar forest before opening up onto sweeping high-altitude meadows. From the top, the entire Kinner Kailash range — including Mt Raldang (5,499m) and the snow-crowned peak of Kinner Kailash itself (6,050m) — rises across the Sutlej valley. It is a full-day, achievable hike for anyone with a reasonable level of fitness and no prior trekking experience. In summer the meadows bloom with wildflowers; in winter the trail becomes a silent snow walk. The hike starts from the Kalpa–Roghi road near Hotel Rakpa Regency.",
     "facts": [
@@ -118,7 +118,7 @@
       {
         "heading": "Golden hour over the gorge",
         "text": "Arrive in the late afternoon. As the sun drops, the cliffs warm to gold, the river flashes silver, and the Kinner Kailash range catches pink alpenglow. It is one of the finest sunset spots in the region — bring a camera and stay until the first stars appear.",
-        "image": "https://images.unsplash.com/photo-1505691938895-1758d7bef511?q=80&w=1200&auto=format&fit=crop"
+        "image": "/asset/kalpabg.jpg"
       }
     ],
     "months": [

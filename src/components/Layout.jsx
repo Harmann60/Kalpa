@@ -49,7 +49,7 @@ function prefersReducedMotion() {
 }
 
 export default function Layout() {
-    const { pathname } = useLocation();
+    const { pathname, hash } = useLocation();
     const lenisRef = useRef(null);
     const transitionRef = useRef(null);
 
@@ -99,13 +99,28 @@ export default function Layout() {
     }, []);
 
     useEffect(() => {
+        if (hash) {
+            const target = document.getElementById(hash.slice(1));
+            if (target) {
+                requestAnimationFrame(() => {
+                    if (lenisRef.current) {
+                        lenisRef.current.scrollTo(target, { offset: -70 });
+                    } else {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+                ScrollTrigger.refresh();
+                return;
+            }
+        }
+
         if (lenisRef.current) {
             lenisRef.current.scrollTo(0, { immediate: true });
         } else {
             window.scrollTo(0, 0);
         }
         ScrollTrigger.refresh();
-    }, [pathname]);
+    }, [pathname, hash]);
 
     useEffect(() => {
         const onContentLoaded = () => ScrollTrigger.refresh();

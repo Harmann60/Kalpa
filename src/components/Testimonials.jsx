@@ -14,10 +14,24 @@ export default function Testimonials() {
         <div className="events-grid">
           {testimonials.map((item) => (
             <article key={item.id} className="event-card testimonial-card">
-              <div className="event-content">
-                <h3 className="event-title">{item.name}</h3>
-                <p className="card-tag">{item.tripType}</p>
-                <p className="card-desc">“{item.quote}”</p>
+              <div className="event-content testimonial-content">
+                <div className="testimonial-head">
+                  <span className="card-tag">{item.tripType}</span>
+                  {item.rating ? (
+                    <span className="testimonial-stars" aria-label={`${item.rating} out of 5 stars`}>
+                      {'★'.repeat(item.rating)}
+                    </span>
+                  ) : null}
+                </div>
+                <p className="testimonial-quote">“{item.quote}”</p>
+                <div className="testimonial-author">
+                  <strong>{item.name}</strong>
+                  {(item.origin || item.season) ? (
+                    <span>
+                      {[item.origin, item.season].filter(Boolean).join(' · ')}
+                    </span>
+                  ) : null}
+                </div>
               </div>
             </article>
           ))}

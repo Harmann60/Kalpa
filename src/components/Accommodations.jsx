@@ -61,21 +61,27 @@ export default function Accommodations() {
                 </div>
 
                 <div className="filter-row">
-                    <label htmlFor="stay-type-filter">Stay Type</label>
-                    <select id="stay-type-filter" value={typeFilter} onChange={(event) => setTypeFilter(event.target.value)}>
-                        <option value="All">All</option>
-                        <option value="Hotel">Hotel</option>
-                        <option value="Retreat">Retreat</option>
-                        <option value="Homestay">Homestay</option>
-                        <option value="Hostel">Hostel</option>
-                    </select>
+                    <div className="filter-pills" role="group" aria-label="Filter by stay type">
+                        {['All', 'Hotel', 'Retreat', 'Homestay', 'Hostel'].map((type) => (
+                            <button
+                                key={type}
+                                type="button"
+                                className={`filter-pill ${typeFilter === type ? 'active' : ''}`}
+                                onClick={() => setTypeFilter(type)}
+                            >
+                                {type}
+                            </button>
+                        ))}
+                    </div>
 
-                    <label htmlFor="stay-sort">Sort</label>
-                    <select id="stay-sort" value={sortOrder} onChange={(event) => setSortOrder(event.target.value)}>
-                        <option value="price-asc">Price: Low to High</option>
-                        <option value="price-desc">Price: High to Low</option>
-                        <option value="rating-desc">Rating: High to Low</option>
-                    </select>
+                    <div className="filter-sort">
+                        <label htmlFor="stay-sort">Sort</label>
+                        <select id="stay-sort" value={sortOrder} onChange={(event) => setSortOrder(event.target.value)}>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                            <option value="rating-desc">Rating: High to Low</option>
+                        </select>
+                    </div>
                 </div>
 
                 {isLoading ? <p className="form-feedback">Loading stays...</p> : null}
@@ -91,6 +97,10 @@ export default function Accommodations() {
                             badgeClass={stay.badgeClass}
                             title={stay.title}
                             desc={stay.desc}
+                            priceFrom={stay.priceFrom}
+                            rating={stay.rating}
+                            availability={stay.availability}
+                            isSelected={selectedStay?.id === stay.id}
                             onViewDetails={() => {
                                 trackEvent('stay_view_details', { stayId: stay.id });
                                 setSelectedStayId(stay.id);
