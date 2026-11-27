@@ -25,7 +25,12 @@ function StatCounter({ stat, index }) {
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el) return undefined;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.textContent = stat.value + stat.suffix;
+      return undefined;
+    }
 
     const ctx = gsap.context(() => {
       const obj = { val: 0 };

@@ -1,17 +1,40 @@
+const ALLOWED_ROLES = new Set(['user', 'assistant']);
+const MAX_MESSAGES = 16;
+const MAX_CONTENT_LENGTH = 2000;
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { messages } = req.body;
+  const { messages } = req.body || {};
 
   if (!messages || !Array.isArray(messages)) {
     return res.status(400).json({ error: 'Messages array is required' });
   }
 
+  const sanitizedMessages = messages
+    .filter(
+      (msg) =>
+        msg &&
+        typeof msg === 'object' &&
+        ALLOWED_ROLES.has(msg.role) &&
+        typeof msg.content === 'string' &&
+        msg.content.trim().length > 0
+    )
+    .slice(-MAX_MESSAGES)
+    .map((msg) => ({
+      role: msg.role,
+      content: msg.content.trim().slice(0, MAX_CONTENT_LENGTH),
+    }));
+
+  if (sanitizedMessages.length === 0) {
+    return res.status(400).json({ error: 'At least one valid message is required' });
+  }
+
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
-    return res.status(500).json({ error: 'OpenAI API key not configured' });
+    return res.status(503).json({ error: 'OpenAI API key not configured' });
   }
 
   const systemPrompt = `You are KalpaGuide, a knowledgeable and warm tourism assistant for Kalpa, a Himalayan village in the Kinnaur district of Himachal Pradesh, India. You help travelers plan their trip, answer questions about the area, recommend stays, treks, festivals, and cultural experiences.
@@ -80,7 +103,7 @@ export default async function handler(req, res) {
         model: 'gpt-4o',
         messages: [
           { role: 'system', content: systemPrompt },
-          ...messages,
+          ...sanitizedMessages,
         ],
         stream: true,
         max_tokens: 1024,

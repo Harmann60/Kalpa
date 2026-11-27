@@ -11,7 +11,8 @@ export default function Marquee() {
 
     useEffect(() => {
         const track = trackRef.current;
-        if (!track) return;
+        if (!track) return undefined;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
         const ctx = gsap.context(() => {
             const half = track.scrollWidth / 3;

@@ -9,14 +9,17 @@ export default function ScrollReveal({ children, className = '', delay = 0, stag
 
     useEffect(() => {
         const el = ref.current;
-        if (!el) return;
+        if (!el) return undefined;
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reducedMotion) return undefined;
 
         const ctx = gsap.context(() => {
             const staggerItems = el.querySelectorAll('.stagger-item');
 
             if (staggerItems.length > 0 && stagger) {
                 gsap.fromTo(staggerItems,
-                    { opacity: 0, y: 40, scale: 0.97 },
+                    { opacity: 0, y: 36, scale: 0.97 },
                     {
                         opacity: 1,
                         y: 0,
@@ -25,25 +28,27 @@ export default function ScrollReveal({ children, className = '', delay = 0, stag
                         stagger: 0.12,
                         delay: delay / 1000,
                         ease: 'power3.out',
+                        clearProps: 'opacity,transform',
                         scrollTrigger: {
                             trigger: el,
-                            start: 'top 88%',
+                            start: 'top 90%',
                             once: true,
                         },
                     }
                 );
             } else {
                 gsap.fromTo(el,
-                    { opacity: 0, y: 40 },
+                    { opacity: 0, y: 36 },
                     {
                         opacity: 1,
                         y: 0,
-                        duration: 0.9,
+                        duration: 0.85,
                         delay: delay / 1000,
                         ease: 'power3.out',
+                        clearProps: 'opacity,transform',
                         scrollTrigger: {
                             trigger: el,
-                            start: 'top 85%',
+                            start: 'top 88%',
                             once: true,
                         },
                     }
@@ -55,7 +60,7 @@ export default function ScrollReveal({ children, className = '', delay = 0, stag
     }, [delay, stagger]);
 
     return (
-        <div ref={ref} className={`${className}`} style={{ opacity: 0 }}>
+        <div ref={ref} className={className}>
             {children}
         </div>
     );

@@ -1,27 +1,29 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 
 export default function Accordion({ title, children, defaultOpen = false }) {
     const [isOpen, setIsOpen] = useState(defaultOpen);
-    const panelId = `${title.toLowerCase().replace(/\s+/g, '-')}-panel`;
+    const panelId = useId();
 
     return (
         <div className={`accordion-item ${isOpen ? 'open' : ''}`}>
             <button
+                type="button"
                 className="accordion-header"
-                onClick={() => setIsOpen(!isOpen)}
+                onClick={() => setIsOpen((prev) => !prev)}
                 aria-expanded={isOpen}
                 aria-controls={panelId}
             >
                 <span>{title}</span>
-                <span className="accordion-icon">+</span>
+                <span className="accordion-icon" aria-hidden="true">+</span>
             </button>
-            <div 
+            <div
                 id={panelId}
-                className="accordion-content" 
-                style={{ maxHeight: isOpen ? '500px' : '0px' }}
+                className="accordion-content"
             >
-                <div className="accordion-inner">
-                    {children}
+                <div className="accordion-content-inner">
+                    <div className="accordion-inner">
+                        {children}
+                    </div>
                 </div>
             </div>
         </div>

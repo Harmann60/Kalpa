@@ -1,9 +1,12 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, Fragment } from 'react';
+import { Link } from 'react-router-dom';
 import { trackEvent } from '../utils/analytics';
 
 const WELCOME_MESSAGE = {
+  id: 'welcome',
   role: 'assistant',
-  content: "Hi! I'm **KalpaGuide** — your AI assistant for exploring Kalpa and Kinnaur. Ask me anything about treks, stays, festivals, weather, or trip planning.",
+  content:
+    "Hi! I'm **KalpaGuide** — your assistant for exploring Kalpa and Kinnaur. Ask me anything about treks, stays, festivals, weather, or trip planning.",
 };
 
 const SUGGESTIONS = [
@@ -13,6 +16,142 @@ const SUGGESTIONS = [
   'How do I get to Kalpa?',
 ];
 
+const LOCAL_GUIDE_TOPICS = [
+  {
+    keywords: ['trek', 'hike', 'chakka', 'meadow', 'roghi', 'temple', 'see', 'do', 'experience'],
+    reply:
+      'Top experiences in Kalpa:\n- **Chakka Meadows Hike** — 3 km (one way) forest & stream climb to 3,800 m facing Kinner Kailash.\n- **Roghi Cliff Viewpoint** — 4 km drive to dramatic Sutlej gorge sunset views.\n- **Roghi Village Walk** & **Narayan-Nagini Temple** — heritage wooden architecture and orchards.\nExplore full guides on [Experiences](/experiences).',
+  },
+  {
+    keywords: ['festival', 'event', 'raulane', 'sazo', 'phagul', 'tribal', 'culture'],
+    reply:
+      'Key cultural events in Kalpa:\n- **Sazo & Phagul** (Jan–Feb): Sacred winter-to-spring village rituals.\n- **Raulane Festival**: 5–7 day ceremony where men in red *gacchi* masks dance as Sauni spirits.\n- **National Tribal Festival** (Oct 30–31): Folk dances, wood carvings, and weaving in Reckong Peo.\nSee the calendar on [Events](/events).',
+  },
+  {
+    keywords: ['stay', 'hotel', 'homestay', 'hostel', 'zostel', 'budget', 'price', 'room', 'book'],
+    reply:
+      'Curated stays in Kalpa (per night):\n- **Budget**: Zostel Kalpa (₹999+), Palmo Homestay (₹1,800+), Rudra Homestays (₹2,200+), Whistling Pines Homestay (₹2,400+).\n- **Comfort & Views**: Hotel Rakpa Regency (₹5,600+), Kalpa Retreat (₹6,200+).\nFilter & compare on [Stays](/stays).',
+  },
+  {
+    keywords: ['reach', 'route', 'bus', 'train', 'flight', 'hrtc', 'shimla', 'permit', 'ilp', 'weather', 'pack', 'get to'],
+    reply:
+      'Getting to Kalpa:\n- **Primary route**: Shimla–Kinnaur via NH5 (gradual acclimatization; overnight HRTC buses run to Reckong Peo, 10 km from Kalpa).\n- **Permits**: Indian citizens need no permit; foreign nationals need an Inner Line Permit only beyond Reckong Peo toward Spiti.\nCheck seasonal advice & routes on [Planning](/planning).',
+  },
+  {
+    keywords: ['contact', 'phone', 'email', 'office', 'help', 'desk'],
+    reply:
+      'You can reach the Kalpa Tourism Information Desk daily (9 AM – 6 PM) at **+91 78000 12345** or **travel@kalpa-tourism.in**, or send a trip inquiry on [Contact](/contact).',
+  },
+];
+
+function getLocalFallbackReply(query) {
+  const lower = query.toLowerCase();
+  const match = LOCAL_GUIDE_TOPICS.find((topic) =>
+    topic.keywords.some((kw) => lower.includes(kw))
+  );
+  if (match) return match.reply;
+
+  return (
+    "I'm currently running in offline guide mode, but I can still help! Try asking about **treks**, **stays**, **festivals**, **routes & permits**, or visit [Experiences](/experiences), [Stays](/stays), and [Planning](/planning)."
+  );
+}
+
+function renderInlineFormatting(text, onNavigate) {
+  const parts = [];
+  const tokenRegex = /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;
+  let lastIndex = 0;
+  let match;
+
+  while ((match = tokenRegex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+
+    const token = match[0];
+    if (token.startsWith('**') && token.endsWith('**')) {
+      parts.push(<strong key={match.index}>{token.slice(2, -2)}</strong>);
+    } else if (token.startsWith('*') && token.endsWith('*')) {
+      parts.push(<em key={match.index}>{token.slice(1, -1)}</em>);
+    } else {
+      const linkMatch = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(token);
+      if (linkMatch) {
+        const [, label, href] = linkMatch;
+        if (href.startsWith('/')) {
+          parts.push(
+            <Link key={match.index} to={href} className="chat-inline-link" onClick={onNavigate}>
+              {label}
+            </Link>
+          );
+        } else if (/^https?:\/\//i.test(href)) {
+          parts.push(
+            <a
+              key={match.index}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="chat-inline-link"
+            >
+              {label}
+            </a>
+          );
+        } else {
+          parts.push(label);
+        }
+      }
+    }
+
+    lastIndex = match.index + token.length;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+
+  return parts;
+}
+
+function FormattedMessage({ text, onNavigate }) {
+  const lines = text.split('\n');
+  const blocks = [];
+  let listItems = [];
+
+  const flushList = (keyPrefix) => {
+    if (listItems.length > 0) {
+      blocks.push(
+        <ul key={`${keyPrefix}-ul`} className="chat-msg-list">
+          {listItems.map((item, idx) => (
+            <li key={idx}>{renderInlineFormatting(item, onNavigate)}</li>
+          ))}
+        </ul>
+      );
+      listItems = [];
+    }
+  };
+
+  lines.forEach((line, index) => {
+    const bulletMatch = /^\s*[-*]\s+(.*)$/.exec(line);
+    if (bulletMatch) {
+      listItems.push(bulletMatch[1]);
+    } else {
+      flushList(`line-${index}`);
+      if (line.trim() === '') {
+        if (blocks.length > 0) {
+          blocks.push(<div key={`sp-${index}`} className="chat-msg-spacer" />);
+        }
+      } else {
+        blocks.push(
+          <p key={`p-${index}`} className="chat-msg-p">
+            {renderInlineFormatting(line, onNavigate)}
+          </p>
+        );
+      }
+    }
+  });
+
+  flushList('end');
+  return <>{blocks}</>;
+}
+
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([WELCOME_MESSAGE]);
@@ -21,6 +160,7 @@ export default function ChatWidget() {
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
   const panelRef = useRef(null);
+  const bubbleRef = useRef(null);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -28,44 +168,66 @@ export default function ChatWidget() {
 
   useEffect(() => {
     if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 300);
+      const timer = setTimeout(() => inputRef.current?.focus(), 200);
+      return () => clearTimeout(timer);
     }
+    return undefined;
   }, [isOpen]);
 
   useEffect(() => {
+    if (!isOpen) return undefined;
+
     function handleClickOutside(e) {
       if (panelRef.current && !panelRef.current.contains(e.target)) {
-        const bubble = document.querySelector('.chat-widget-bubble');
-        if (bubble && bubble.contains(e.target)) return;
+        if (bubbleRef.current && bubbleRef.current.contains(e.target)) return;
         setIsOpen(false);
       }
     }
-    if (isOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-      return () => document.removeEventListener('mousedown', handleClickOutside);
+
+    function handleEscape(e) {
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+        bubbleRef.current?.focus();
+      }
     }
+
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
   }, [isOpen]);
 
   async function sendMessage(text) {
     const userMessage = { role: 'user', content: text };
     const newMessages = [...messages, userMessage];
+    const apiMessages = newMessages
+      .filter((msg) => msg.id !== 'welcome')
+      .map(({ role, content }) => ({ role, content }));
+
     setMessages(newMessages);
     setInput('');
     setIsLoading(true);
-    trackEvent('chat_message_sent', { messageCount: newMessages.length });
+    trackEvent('chat_message_sent', { messageCount: apiMessages.length });
 
     try {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: newMessages }),
+        body: JSON.stringify({ messages: apiMessages }),
       });
 
-      if (!res.ok) throw new Error('Failed to get response');
+      if (!res.ok || !res.body) {
+        const fallbackText = getLocalFallbackReply(text);
+        setMessages([...newMessages, { role: 'assistant', content: fallbackText }]);
+        return;
+      }
 
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
       let assistantContent = '';
+      let buffer = '';
 
       setMessages([...newMessages, { role: 'assistant', content: '' }]);
 
@@ -73,12 +235,14 @@ export default function ChatWidget() {
         const { done, value } = await reader.read();
         if (done) break;
 
-        const chunk = decoder.decode(value, { stream: true });
-        const lines = chunk.split('\n');
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop() || '';
 
         for (const line of lines) {
-          if (!line.startsWith('data: ')) continue;
-          const data = line.slice(6);
+          const trimmed = line.trim();
+          if (!trimmed.startsWith('data: ')) continue;
+          const data = trimmed.slice(6);
           if (data === '[DONE]') break;
           try {
             const parsed = JSON.parse(data);
@@ -86,14 +250,19 @@ export default function ChatWidget() {
               assistantContent += parsed.content;
               setMessages([...newMessages, { role: 'assistant', content: assistantContent }]);
             }
-          } catch {}
+          } catch {
+            // Skip incomplete or malformed SSE JSON frame
+          }
         }
       }
-    } catch (err) {
-      console.error('Chat error:', err);
+
+      if (!assistantContent) {
+        setMessages([...newMessages, { role: 'assistant', content: getLocalFallbackReply(text) }]);
+      }
+    } catch {
       setMessages([
         ...newMessages,
-        { role: 'assistant', content: "Sorry, I'm having trouble connecting right now. Please try again in a moment." },
+        { role: 'assistant', content: getLocalFallbackReply(text) },
       ]);
     } finally {
       setIsLoading(false);
@@ -119,13 +288,20 @@ export default function ChatWidget() {
     }
   }
 
+  function handleReset() {
+    if (isLoading) return;
+    setMessages([WELCOME_MESSAGE]);
+  }
+
   return (
     <>
-      {/* Floating Bubble */}
       <button
+        ref={bubbleRef}
+        type="button"
         className={`chat-widget-bubble ${isOpen ? 'active' : ''}`}
-        onClick={() => setIsOpen(!isOpen)}
-        aria-label={isOpen ? 'Close chat' : 'Open chat'}
+        onClick={() => setIsOpen((prev) => !prev)}
+        aria-label={isOpen ? 'Close KalpaGuide chat' : 'Open KalpaGuide chat'}
+        aria-expanded={isOpen}
       >
         {isOpen ? (
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -139,32 +315,58 @@ export default function ChatWidget() {
         )}
       </button>
 
-      {/* Chat Panel */}
-      <div ref={panelRef} className={`chat-widget-panel ${isOpen ? 'open' : ''}`}>
-        {/* Header */}
+      <div
+        ref={panelRef}
+        className={`chat-widget-panel ${isOpen ? 'open' : ''}`}
+        role="dialog"
+        aria-modal="false"
+        aria-label="KalpaGuide Tourism Assistant"
+        aria-hidden={!isOpen}
+      >
         <div className="chat-panel-header">
           <div className="chat-panel-header-info">
             <div className="chat-avatar">K</div>
             <div>
               <h4 className="chat-panel-title">KalpaGuide</h4>
-              <span className="chat-panel-status">AI Tourism Assistant</span>
+              <span className="chat-panel-status">Kalpa Travel Assistant</span>
             </div>
           </div>
-          <button className="chat-panel-close" onClick={() => setIsOpen(false)} aria-label="Close chat">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          </button>
+          <div className="chat-panel-actions">
+            {messages.length > 1 ? (
+              <button
+                type="button"
+                className="chat-panel-reset"
+                onClick={handleReset}
+                disabled={isLoading}
+                aria-label="Clear conversation"
+              >
+                Clear
+              </button>
+            ) : null}
+            <button
+              type="button"
+              className="chat-panel-close"
+              onClick={() => setIsOpen(false)}
+              aria-label="Close chat"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
         </div>
 
-        {/* Messages */}
         <div className="chat-panel-messages">
           {messages.map((msg, i) => (
-            <div key={i} className={`chat-msg ${msg.role}`}>
-              {msg.role === 'assistant' && <div className="chat-msg-avatar">K</div>}
-              <div className="chat-msg-bubble" dangerouslySetInnerHTML={{ __html: formatMessage(msg.content) }} />
-            </div>
+            <Fragment key={msg.id || i}>
+              <div className={`chat-msg ${msg.role}`}>
+                {msg.role === 'assistant' && <div className="chat-msg-avatar">K</div>}
+                <div className="chat-msg-bubble">
+                  <FormattedMessage text={msg.content} onNavigate={() => setIsOpen(false)} />
+                </div>
+              </div>
+            </Fragment>
           ))}
           {isLoading && messages[messages.length - 1]?.role === 'user' && (
             <div className="chat-msg assistant">
@@ -177,18 +379,16 @@ export default function ChatWidget() {
           <div ref={messagesEndRef} />
         </div>
 
-        {/* Suggestions */}
         {messages.length <= 1 && (
           <div className="chat-suggestions">
             {SUGGESTIONS.map((s, i) => (
-              <button key={i} className="chat-suggestion-btn" onClick={() => handleSuggestionClick(s)}>
+              <button key={i} type="button" className="chat-suggestion-btn" onClick={() => handleSuggestionClick(s)}>
                 {s}
               </button>
             ))}
           </div>
         )}
 
-        {/* Input */}
         <form className="chat-panel-input" onSubmit={handleSubmit}>
           <input
             ref={inputRef}
@@ -200,7 +400,7 @@ export default function ChatWidget() {
             disabled={isLoading}
             className="chat-input-field"
           />
-          <button type="submit" className="chat-send-btn" disabled={!input.trim() || isLoading}>
+          <button type="submit" className="chat-send-btn" disabled={!input.trim() || isLoading} aria-label="Send message">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <line x1="22" y1="2" x2="11" y2="13" />
               <polygon points="22 2 15 22 11 13 2 9 22 2" />
@@ -210,11 +410,4 @@ export default function ChatWidget() {
       </div>
     </>
   );
-}
-
-function formatMessage(text) {
-  return text
-    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*(.*?)\*/g, '<em>$1</em>')
-    .replace(/\n/g, '<br />');
 }

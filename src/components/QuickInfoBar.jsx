@@ -12,8 +12,25 @@ const WMO_CODES = {
     95: 'Thunderstorm', 96: 'Thunderstorm with hail', 99: 'Severe thunderstorm',
 };
 
+function getCurrentKalpaSeason(monthIndex) {
+    if (monthIndex >= 2 && monthIndex <= 4) {
+        return 'Spring — Apple blossoms & clear views';
+    }
+    if (monthIndex === 5) {
+        return 'Summer — Ideal trekking weather';
+    }
+    if (monthIndex >= 6 && monthIndex <= 8) {
+        return 'Monsoon — Check NH5 road updates';
+    }
+    if (monthIndex >= 9 && monthIndex <= 10) {
+        return 'Autumn — Crisp skies & harvest season';
+    }
+    return 'Winter — Snowfall & quiet valleys';
+}
+
 export default function QuickInfoBar() {
     const [weather, setWeather] = useState(null);
+    const seasonText = getCurrentKalpaSeason(new Date().getMonth());
 
     useEffect(() => {
         fetch('https://api.open-meteo.com/v1/forecast?latitude=31.53&longitude=78.38&current=temperature_2m,weather_code&timezone=Asia/Kolkata')
@@ -75,7 +92,7 @@ export default function QuickInfoBar() {
                     </span>
                     <div className="quick-info-item__text">
                         <span className="quick-info-item__label">Season</span>
-                        <span className="quick-info-item__value">Spring — Best time to visit</span>
+                        <span className="quick-info-item__value">{seasonText}</span>
                     </div>
                 </div>
                 <div className="quick-info-bar__divider" />

@@ -28,6 +28,7 @@ export default function Experiences() {
                                 title={dest.title}
                                 desc={dest.desc}
                                 meta={dest.meta}
+                                facts={dest.facts}
                             />
                         </Link>
                     ))}

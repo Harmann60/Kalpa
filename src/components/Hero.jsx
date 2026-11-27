@@ -5,6 +5,10 @@ export default function Hero() {
     const heroRef = useRef(null);
 
     useEffect(() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return undefined;
+        }
+
         const ctx = gsap.context(() => {
             const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
@@ -68,10 +72,10 @@ export default function Hero() {
                 <h1 className="hero-title">KALPA</h1>
                 <p className="hero-tagline">2,960m above sea level</p>
                 <p className="hero-subtitle">Where the sacred Kinner Kailash touches the sky.</p>
-                <div className="hero-scroll-cue">
-                    <div className="hero-scroll-cue__line" />
-                    <span className="hero-scroll-cue__text">Scroll to discover</span>
-                </div>
+            </div>
+            <div className="hero-scroll-cue">
+                <div className="hero-scroll-cue__line" />
+                <span className="hero-scroll-cue__text">Scroll to discover</span>
             </div>
         </header>
     );

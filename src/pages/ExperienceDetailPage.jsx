@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import useContentData from '../hooks/useContentData';
 import ScrollReveal from '../components/ScrollReveal';
 
@@ -12,18 +12,16 @@ const MONTH_STATUS = {
 export default function ExperienceDetailPage() {
   const { id } = useParams();
   const { data: experiences, isLoading, error } = useContentData('/data/experiences.json', []);
-  const [experience, setExperience] = useState(null);
+  const experience = useMemo(
+    () => experiences.find((e) => e.id === id) || null,
+    [experiences, id]
+  );
 
   useEffect(() => {
-    if (experiences.length > 0) {
-      const found = experiences.find((e) => e.id === id);
-      if (found) {
-        setExperience(found);
-      } else {
-        setExperience(null);
-      }
+    if (experience?.title) {
+      document.title = `${experience.title} | Kalpa Tourism`;
     }
-  }, [experiences, id]);
+  }, [experience]);
 
   if (isLoading) {
     return (
@@ -72,7 +70,7 @@ export default function ExperienceDetailPage() {
         <div className="experience-detail__hero-overlay" />
         <div className="container experience-detail__hero-content">
           <Link to="/experiences" className="experience-detail__back">&larr; All Experiences</Link>
-          <span className="card-tag" style={{ background: 'rgba(184,128,31,0.2)', color: 'var(--accent-primary)' }}>
+          <span className="card-tag" style={{ background: 'rgba(17, 24, 39, 0.72)', color: '#FDE68A', border: '1px solid rgba(253, 230, 138, 0.35)' }}>
             {experience.tag}
           </span>
           <h1 className="experience-detail__title">{experience.title}</h1>

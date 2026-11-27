@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import useContentData from '../hooks/useContentData';
 import { trackEvent } from '../utils/analytics';
 
@@ -9,16 +10,32 @@ function isValidEmail(email) {
 }
 
 export default function ContactSection() {
+  const [searchParams] = useSearchParams();
+  const stayParam = searchParams.get('stay') || '';
+
   const { data, isLoading, error } = useContentData('/data/site.json', {});
+  const { data: staysData } = useContentData('/data/stays.json', []);
   const contacts = data?.contacts ?? {};
-  const [formData, setFormData] = useState({ name: '', email: '', message: '', stayId: '', website: '' });
+  const deskEmail = contacts.email || 'travel@kalpa-tourism.in';
+
+  const [stayOverride, setStayOverride] = useState(null);
+  const activeStayId = stayOverride !== null ? stayOverride : stayParam;
+
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: '',
+    website: '',
+  });
   const [formError, setFormError] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
+  const [mailtoHref, setMailtoHref] = useState('');
 
   const handleSubmit = (event) => {
     event.preventDefault();
     setFormError('');
     setSuccessMessage('');
+    setMailtoHref('');
 
     if (formData.website.trim()) {
       setFormError('Submission blocked.');
@@ -27,7 +44,7 @@ export default function ContactSection() {
 
     const lastInquiryAt = Number(localStorage.getItem('lastInquiryAt') || 0);
     if (Date.now() - lastInquiryAt < RATE_LIMIT_MS) {
-      setFormError('Please wait before submitting another inquiry.');
+      setFormError('Please wait 30 seconds before submitting another inquiry.');
       return;
     }
 
@@ -46,10 +63,30 @@ export default function ContactSection() {
       return;
     }
 
-    localStorage.setItem('lastInquiryAt', String(Date.now()));
-    setSuccessMessage('Inquiry sent successfully. Our team will reach out soon.');
-    trackEvent('inquiry_submitted', { stayId: formData.stayId || 'general' });
-    setFormData({ name: '', email: '', message: '', stayId: '', website: '' });
+    const subject = activeStayId
+      ? `Kalpa Stay Inquiry (${activeStayId})`
+      : 'Kalpa Trip Inquiry';
+    const body = [
+      `Name: ${formData.name.trim()}`,
+      `Email: ${formData.email.trim()}`,
+      activeStayId ? `Stay: ${activeStayId}` : null,
+      '',
+      formData.message.trim(),
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    setMailtoHref(`mailto:${deskEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+
+    try {
+      localStorage.setItem('lastInquiryAt', String(Date.now()));
+    } catch {
+      // Ignore storage errors
+    }
+
+    setSuccessMessage('Inquiry validated and prepared. You can also send it directly via your email app below.');
+    trackEvent('inquiry_submitted', { stayId: activeStayId || 'general' });
+    setFormData({ name: '', email: '', message: '', website: '' });
   };
 
   return (
@@ -87,6 +124,7 @@ export default function ContactSection() {
               className="input-field contact-field"
               value={formData.name}
               onChange={(event) => setFormData((prev) => ({ ...prev, name: event.target.value }))}
+              placeholder="Your full name"
             />
 
             <label className="input-label" htmlFor="contact-email">Email</label>
@@ -96,16 +134,23 @@ export default function ContactSection() {
               className="input-field contact-field"
               value={formData.email}
               onChange={(event) => setFormData((prev) => ({ ...prev, email: event.target.value }))}
+              placeholder="you@example.com"
             />
 
-            <label className="input-label" htmlFor="contact-stay">Stay ID (optional)</label>
-            <input
+            <label className="input-label" htmlFor="contact-stay">Stay (optional)</label>
+            <select
               id="contact-stay"
               className="input-field contact-field"
-              value={formData.stayId}
-              onChange={(event) => setFormData((prev) => ({ ...prev, stayId: event.target.value }))}
-              placeholder="e.g. zostel-kalpa"
-            />
+              value={activeStayId}
+              onChange={(event) => setStayOverride(event.target.value)}
+            >
+              <option value="">General Kalpa Trip Inquiry</option>
+              {staysData.map((stay) => (
+                <option key={stay.id} value={stay.id}>
+                  {stay.title} ({stay.type} · ₹{stay.priceFrom}/night)
+                </option>
+              ))}
+            </select>
 
             <label className="input-label" htmlFor="contact-message">Inquiry</label>
             <textarea
@@ -113,6 +158,7 @@ export default function ContactSection() {
               className="input-field contact-field contact-textarea"
               value={formData.message}
               onChange={(event) => setFormData((prev) => ({ ...prev, message: event.target.value }))}
+              placeholder="Dates, group size, route questions, or stay requests..."
               rows={4}
             />
 
@@ -126,8 +172,17 @@ export default function ContactSection() {
               onChange={(event) => setFormData((prev) => ({ ...prev, website: event.target.value }))}
             />
 
-            {formError ? <p className="form-feedback form-feedback-error">{formError}</p> : null}
-            {successMessage ? <p className="form-feedback form-feedback-success">{successMessage}</p> : null}
+            {formError ? <p className="form-feedback form-feedback-error" role="alert">{formError}</p> : null}
+            {successMessage ? (
+              <div className="form-feedback form-feedback-success" role="status">
+                <p>{successMessage}</p>
+                {mailtoHref ? (
+                  <a href={mailtoHref} className="btn-outline" style={{ display: 'inline-block', marginTop: '0.6rem' }}>
+                    Send via Email App &rarr;
+                  </a>
+                ) : null}
+              </div>
+            ) : null}
             <button className="btn-primary btn-full" type="submit">Send Inquiry</button>
           </form>
         </div>

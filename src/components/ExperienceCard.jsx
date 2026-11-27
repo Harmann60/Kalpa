@@ -2,8 +2,18 @@ import { useState } from 'react';
 
 const FALLBACK_BG = 'linear-gradient(135deg, hsl(220, 10%, 14%) 0%, hsl(220, 10%, 20%) 100%)';
 
-export default function ExperienceCard({ image, tag, title, desc, meta }) {
+function extractMetaFromFacts(facts = []) {
+    const getVal = (label) => facts.find((f) => f.label?.toLowerCase() === label)?.value;
+    const duration = getVal('duration');
+    const difficulty = getVal('difficulty');
+    const altitude = getVal('altitude');
+    if (!duration && !difficulty && !altitude) return null;
+    return { duration, difficulty, altitude };
+}
+
+export default function ExperienceCard({ image, tag, title, desc, meta, facts }) {
     const [imgFailed, setImgFailed] = useState(false);
+    const resolvedMeta = meta || extractMetaFromFacts(facts);
 
     return (
         <div className="gallery-item" style={imgFailed ? { background: FALLBACK_BG } : undefined}>
@@ -12,6 +22,7 @@ export default function ExperienceCard({ image, tag, title, desc, meta }) {
                     src={image}
                     alt={title}
                     className="gallery-img"
+                    loading="lazy"
                     onError={() => setImgFailed(true)}
                 />
             )}
@@ -21,12 +32,11 @@ export default function ExperienceCard({ image, tag, title, desc, meta }) {
                     <h3 className="gallery-title">{title}</h3>
                     <p className="gallery-desc">{desc}</p>
 
-                    {meta && (
+                    {resolvedMeta && (
                         <div className="meta-badges">
-                            {meta.duration && <span className="meta-badge">⏱ {meta.duration}</span>}
-                            {meta.difficulty && <span className="meta-badge">⛰ {meta.difficulty}</span>}
-                            {meta.altitude && <span className="meta-badge">⬆ {meta.altitude}</span>}
-                            {meta.season && <span className="meta-badge">🌤 {meta.season}</span>}
+                            {resolvedMeta.duration && <span className="meta-badge">⏱ {resolvedMeta.duration}</span>}
+                            {resolvedMeta.difficulty && <span className="meta-badge">⛰ {resolvedMeta.difficulty}</span>}
+                            {resolvedMeta.altitude && <span className="meta-badge">⬆ {resolvedMeta.altitude}</span>}
                         </div>
                     )}
                 </div>

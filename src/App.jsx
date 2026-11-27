@@ -9,6 +9,7 @@ import FAQPage from './pages/FAQPage';
 import PlanningPage from './pages/PlanningPage';
 import ContactPage from './pages/ContactPage';
 import ExperienceDetailPage from './pages/ExperienceDetailPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 function App() {
     return (
@@ -24,6 +25,7 @@ function App() {
                     <Route path="/planning" element={<PlanningPage />} />
                     <Route path="/contact" element={<ContactPage />} />
                     <Route path="/experiences/:id" element={<ExperienceDetailPage />} />
+                    <Route path="*" element={<NotFoundPage />} />
                 </Route>
             </Routes>
         </BrowserRouter>
