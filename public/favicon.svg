@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#111827" />
-  <circle cx="46" cy="18" r="6" fill="#D4952B" />
-  <path d="M10 48L26 22L36 37L44 26L54 48H10Z" fill="#FFFFFF" />
-  <path d="M26 22L31 29.5L26.5 31L22 28.5L26 22Z" fill="#D4952B" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <style>
+    text { fill: #142f2b }
+    @media (prefers-color-scheme: dark) { text { fill: #faf8f2 } }
+  </style>
+  <text x="50" y="65" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="42" letter-spacing="-2">Kalpa</text>
 </svg>

@@ -64,14 +64,13 @@ h3 { font-size: clamp(28px, 2.6vw, 40px); }
   box-shadow: none;
   color: white;
 }
-.wordmark, .routes, .plan-link, .view-title, .view-controls, .descend, .province {
+.routes, .plan-link, .view-title, .view-controls, .descend, .province {
   display: flex;
   align-items: center;
 }
 .wordmark {
   width: fit-content;
-  gap: 9px;
-  font: 600 36px/1 var(--font-serif);
+  font: 600 39px/1 var(--font-serif);
   letter-spacing: -.045em;
 }
 .routes { gap: clamp(22px, 3vw, 56px); }
@@ -258,8 +257,7 @@ body:has(.mast.clear) .chat-widget-bubble:not(.active) { visibility: hidden; }
 @media (max-width: 720px) {
   :root { --gutter: 5.5vw; }
   .mast { gap: 14px; }
-  .wordmark { font-size: 28px; gap: 5px; }
-  .wordmark svg { width: 35px; }
+  .wordmark { font-size: 32px; }
   .plan-link { font-size: 13px; gap: 8px; padding: 10px 14px; }
   .vista h1 { font-size: 38vw; margin: .02em .06em .24em 0; }
   .vista-landscape .kalpa { object-position: 41% center; width: 100%; }
@@ -454,7 +452,7 @@ body:has(.mast.clear) .chat-widget-bubble:not(.active) { visibility: hidden; }
 }
 @media (max-width: 360px) {
   .mast { gap: 9px; }
-  .wordmark { font-size: 26px; }
+  .wordmark { font-size: 30px; }
   .plan-link { padding-inline: 12px; white-space: nowrap; }
   .view-title { font-size: 19px; }
   .switches { gap: 12px; }
