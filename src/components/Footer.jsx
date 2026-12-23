@@ -5,11 +5,11 @@ import useContentData from '../hooks/useContentData';
 const LEGAL_COPY = {
     privacy: {
         title: 'Privacy Policy',
-        body: 'Kalpa Tourism does not sell or share visitor personal data. Any trip inquiry submitted through this site is used solely for responding to your travel questions. External booking links (Booking.com, Airbnb, Zostel, MakeMyTrip, IRCTC, HRTC) are governed by their respective privacy policies.',
+        body: 'Kalpa Tourism does not sell or share visitor personal data. Any trip inquiry submitted through this site is used solely for responding to your travel questions. External booking links are governed by their respective privacy policies.',
     },
     terms: {
         title: 'Terms of Service',
-        body: 'Information on trails, weather, permits, and stay pricing is provided for trip-planning guidance and may vary with Himalayan weather and local regulations. Always verify road conditions on NH5 and property cancellation terms with your chosen accommodation provider before confirming travel.',
+        body: 'Information on trails, weather, permits, and accommodation is provided for trip-planning guidance and may vary with Himalayan weather and local regulations. Always verify road conditions on NH5 and property cancellation terms with your chosen accommodation provider before confirming travel.',
     },
 };
 
@@ -73,12 +73,11 @@ export default function Footer() {
                     </div>
 
                     <div className="footer-links-group">
-                        <h4>Photography</h4>
+                        <h4>Valley guide</h4>
                         <ul>
-                            <li><a href="https://commons.wikimedia.org/wiki/File:View_of_Kalpa_Village,_Kinnaur,_Himachal_Pradesh.jpg">Village · Sidhant12sharma</a></li>
-                            <li><a href="https://commons.wikimedia.org/wiki/File:Kinnaur_Kailash_from_Kalpa_on_june_2015.jpg">Sunset · Goutam1962</a></li>
-                            <li><a href="https://commons.wikimedia.org/wiki/File:Kinnar_Kailash_range_at_Kalpa.jpg">Flags · Rahulraees</a></li>
-                            <li><a href="https://creativecommons.org/licenses/by-sa/4.0/">Resized and cropped · CC BY-SA 4.0</a></li>
+                            <li><Link to="/map">Explore the map</Link></li>
+                            <li><Link to="/credits">Photography credits</Link></li>
+                            <li><Link to="/credits#cartography">Map sources</Link></li>
                         </ul>
                     </div>
                 </div>

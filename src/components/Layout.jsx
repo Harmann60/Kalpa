@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
@@ -18,13 +18,21 @@ const ROUTE_META = {
         title: 'Experiences & Guides | Kalpa Tourism',
         description: 'Explore Chakka Meadows, Roghi Cliff, Roghi Village, and Narayan-Nagini Temple in Kalpa, Kinnaur.',
     },
+    '/credits': {
+        title: 'Photography & Maps | Kalpa Tourism',
+        description: 'Photographers, original listings, map data and licences for the Kalpa travel guide.',
+    },
+    '/map': {
+        title: 'Explore the map | Kalpa Tourism',
+        description: 'Explore Kalpa, Roghi and Reckong Peo on a relief map of upper Kinnaur.',
+    },
     '/events': {
         title: 'Festivals & Cultural Calendar | Kalpa Tourism',
         description: 'Discover Sazo & Phagul, Raulane Festival, and the Kinnaur National Tribal Festival in Kalpa.',
     },
     '/stays': {
         title: 'Stays & Hospitality | Kalpa Tourism',
-        description: 'Compare hotels, retreats, homestays, and hostels in Kalpa with mountain views of Kinner Kailash.',
+        description: 'Browse hotels, homestays and a hostel in Kalpa and Reckong Peo. Open each property listing for dates and prices.',
     },
     '/reviews': {
         title: 'Traveler Stories | Kalpa Tourism',
@@ -50,7 +58,9 @@ function prefersReducedMotion() {
 
 export default function Layout() {
     const { pathname, hash, key } = useLocation();
+    const [chatOpen, setChatOpen] = useState(false);
     const lenisRef = useRef(null);
+    const lastPath = useRef(null);
     const transitionRef = useRef(null);
 
     useEffect(() => {
@@ -99,27 +109,26 @@ export default function Layout() {
     }, []);
 
     useEffect(() => {
-        if (hash) {
-            const target = document.getElementById(hash.slice(1));
-            if (target) {
-                requestAnimationFrame(() => {
-                    if (lenisRef.current) {
-                        lenisRef.current.scrollTo(target);
-                    } else {
-                        target.scrollIntoView({ behavior: 'instant' });
-                    }
-                });
-                ScrollTrigger.refresh();
-                return;
+        // Measure the newly mounted route before Lenis clamps an anchor to the old page height.
+        const changedPage = lastPath.current !== pathname;
+        lastPath.current = pathname;
+        ScrollTrigger.clearScrollMemory('manual');
+        const frame = requestAnimationFrame(() => {
+            const target = hash && document.getElementById(hash.slice(1));
+            const lenis = lenisRef.current;
+            ScrollTrigger.refresh();
+            if (lenis) {
+                lenis.stop();
+                lenis.start();
+                lenis.resize();
+                lenis.scrollTo(target || 0, { immediate: changedPage || !target });
+            } else if (target) {
+                target.scrollIntoView({ behavior: 'instant' });
+            } else {
+                window.scrollTo(0, 0);
             }
-        }
-
-        if (lenisRef.current) {
-            lenisRef.current.scrollTo(0, { immediate: true });
-        } else {
-            window.scrollTo(0, 0);
-        }
-        ScrollTrigger.refresh();
+        });
+        return () => cancelAnimationFrame(frame);
     }, [pathname, hash, key]);
 
     useEffect(() => {
@@ -178,12 +187,12 @@ export default function Layout() {
     return (
         <>
             <div ref={transitionRef} className="page-transition" aria-hidden="true" />
-            <Navbar />
+            <Navbar openChat={() => setChatOpen(true)} />
             <main id="main-content">
                 <Outlet />
             </main>
             <Footer />
-            <ChatWidget />
+            <ChatWidget isOpen={chatOpen} setIsOpen={setChatOpen} />
         </>
     );
 }

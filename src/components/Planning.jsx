@@ -1,3 +1,4 @@
+import PageHeading from './PageHeading';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Accordion from './Accordion';
@@ -53,7 +54,7 @@ export default function Planning() {
     return (
         <section id="planning" className="section">
             <div className="container reveal">
-                <h2 className="text-gradient">Getting to Kalpa</h2>
+                <PageHeading image="guide/gold">Getting to Kalpa</PageHeading>
                 <p className="subtitle">Compare travel options or <Link className="itinerary-jump" to="/planning#itinerary-builder">build your itinerary ↓</Link></p>
 
                 <div className="transport-grid">

@@ -1,3 +1,4 @@
+import PageHeading from './PageHeading';
 import { Link } from 'react-router-dom';
 import ExperienceCard from './ExperienceCard';
 import useContentData from '../hooks/useContentData';
@@ -8,7 +9,7 @@ export default function Experiences() {
     return (
         <section id="destinations" className="section">
             <div className="container reveal">
-                <h2>Walks & viewpoints</h2>
+                <PageHeading image="guide/roghi">Walks & viewpoints</PageHeading>
                 <p className="subtitle">Choose a trail, a temple or a village walk.</p>
 
                 {isLoading ? <p className="form-feedback">Loading experiences...</p> : null}

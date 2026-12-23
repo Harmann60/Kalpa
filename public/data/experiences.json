@@ -6,7 +6,7 @@
     "title": "Chakka Meadows Hike",
     "desc": "A day hike through spruce forests and stream-side trails to high-altitude meadows above Kalpa.",
     "image": "/asset/chakka-trek.webp",
-    "heroImage": "/asset/aboutkalpa.png",
+    "heroImage": "/asset/chakka-trek.webp",
     "tagline": "Walk out of Kalpa village and climb to rolling high-altitude meadows beneath the Kinner Kailash wall.",
     "overview": "Chakka Meadows sits around 3,800m directly above Kalpa village in Kinnaur. A stream-side trail climbs through the fields of Chini villagers and past centuries-old spruce and cedar forest before opening up onto sweeping high-altitude meadows. From the top, the entire Kinner Kailash range — including Mt Raldang (5,499m) and the snow-crowned peak of Kinner Kailash itself (6,050m) — rises across the Sutlej valley. It is a full-day, achievable hike for anyone with a reasonable level of fitness and no prior trekking experience. In summer the meadows bloom with wildflowers; in winter the trail becomes a silent snow walk. The hike starts from the Kalpa–Roghi road near Hotel Rakpa Regency.",
     "facts": [
@@ -21,27 +21,29 @@
       {
         "heading": "Starting the trail",
         "text": "Set off early from the Kalpa–Roghi road, ideally before the sun tops the ridge. The first stretch rises gently through the farmed terraces of Chini villagers — apple trees, barley, and buckwheat — with prayer flags strung across the trail. Start before 8am and the climb stays cool.",
-        "image": "https://images.unsplash.com/photo-1510798831971-661eb04b3739?q=80&w=1200&auto=format&fit=crop"
+        "image": "/asset/guide/lane.webp",
+        "photoAlt": "Prayer flags above a village lane in Kalpa"
       },
       {
         "heading": "Through spruce and cedar forest",
         "text": "Above the fields the trail enters a dense stand of spruce, cedar and silver fir. The stream runs alongside for most of the way, and the path is cool and shaded. This is the hardest sustained stretch of the walk, but the forest holds its own quiet magic — mossy trunks, birdsong, and shafts of morning light.",
-        "image": "https://images.unsplash.com/photo-1449844908441-8829872d2607?q=80&w=1200&auto=format&fit=crop"
+        "image": null
       },
       {
         "heading": "The meadows open up",
         "text": "Just past the treeline the forest peels away and Chakka Meadows opens in front of you — a vast bowl of rolling alpine grassland. In summer it is dotted with blue poppies, primulas, and a dozen other wildflowers. Winter turns it into a flawless white basin. The gradient flattens dramatically, and you can finally breathe.",
-        "image": "/asset/chakka-trek.webp"
+        "image": null
       },
       {
         "heading": "Facing the Kinner Kailash wall",
         "text": "Cross the meadow to its far edge and the reward appears: the sheer Kinner Kailash range towering across the valley. Mt Raldang, Kinnaur Kailash and their snow-covered neighbours fill the horizon. Photographers will want to linger — the light is best in the late afternoon and again at first light.",
-        "image": "https://images.unsplash.com/photo-1533422902776-563b784a32c2?q=80&w=1200&auto=format&fit=crop"
+        "image": "/asset/guide/spire.webp",
+        "photoAlt": "Temple roof and snow peaks across the valley"
       },
       {
         "heading": "Stream crossings on the descent",
         "text": "The descent retraces the same trail, and the stream crossings that seemed small in the morning are lively by afternoon. Ice-cold, clear, and fast — take a moment to rest your feet. Carry plenty of water; there is no potable source on the upper meadow.",
-        "image": "https://images.unsplash.com/photo-1514222709107-a180c68d72b4?q=80&w=1200&auto=format&fit=crop"
+        "image": null
       }
     ],
     "months": [
@@ -92,8 +94,8 @@
     "tag": "Sightseeing",
     "title": "Roghi Cliff Viewpoint",
     "desc": "Dramatic cliffs with expansive views of the Sutlej valley and Kinner Kailash.",
-    "image": "/asset/roghicliff.webp",
-    "heroImage": "/asset/roghicliff.webp",
+    "image": "/asset/guide/cliff.webp",
+    "heroImage": "/asset/guide/cliff.webp",
     "tagline": "Stand on the edge of a sheer cliff where the Sutlej gorge falls away and the Kinner Kailash range fills the sky.",
     "overview": "Roghi Cliff Viewpoint — known to locals and old maps as Suicide Point — is the most dramatic vantage point around Kalpa. A short drive from the village brings you to the lip of a sheer cliff hanging over the deep Sutlej river gorge, with the Kinner Kailash and Mt Raldang rising directly opposite. It is the classic postcard view of Kinnaur and a favourite for sunset, when golden light washes the cliffs and the valley floor hundreds of metres below. Reached easily by road, it needs no walking and suits every kind of visitor.",
     "facts": [
@@ -108,17 +110,20 @@
       {
         "heading": "The drive up",
         "text": "The short drive from Kalpa climbs through apple orchards and quiet village lanes before the road opens onto the shoulder of the ridge. Park at the top and follow the level path the last few metres — the valley suddenly drops out of sight below you.",
-        "image": "https://images.unsplash.com/photo-1498503182468-3b51cbb6cb24?q=80&w=1200&auto=format&fit=crop"
+        "image": "/asset/roghivillage.jpeg",
+        "photoAlt": "The cliff road above the valley"
       },
       {
         "heading": "The sheer drop",
         "text": "The viewpoint sits on the very edge of the cliff, a clean vertical fall of several hundred metres to the Sutlej river winding far below. The railings keep it safe, but the scale is sobering — the gorge, the terraced fields on the opposite slope, and the snow peaks beyond all stacked in one frame.",
-        "image": "/asset/roghicliff.webp"
+        "image": "/asset/roghicliff.webp",
+        "photoAlt": "Roghi cliff viewpoint"
       },
       {
         "heading": "Golden hour over the gorge",
         "text": "Arrive in the late afternoon. As the sun drops, the cliffs warm to gold, the river flashes silver, and the Kinner Kailash range catches pink alpenglow. It is one of the finest sunset spots in the region — bring a camera and stay until the first stars appear.",
-        "image": "/asset/kalpabg.jpg"
+        "image": "/asset/guide/gold.webp",
+        "photoAlt": "Sunlight on the Kinner Kailash range"
       }
     ],
     "months": [
@@ -164,8 +169,8 @@
     "tag": "Culture",
     "title": "Roghi Village Walk",
     "desc": "Step into Kinnauri life — heritage homes, apple orchards, and centuries-old traditions.",
-    "image": "/asset/roghivillage.jpeg",
-    "heroImage": "/asset/roghivillage.jpeg",
+    "image": "/asset/guide/roghi.webp",
+    "heroImage": "/asset/guide/roghi.webp",
     "tagline": "Wander the lanes of a living Kinnauri village where handloom shawls, apple orchards and ancient rituals survive intact.",
     "overview": "Roghi is a living Kinnauri village perched above the Sutlej valley, a short walk from Kalpa. Traditional stone-and-wood homes sit among apple orchards and ancient temples, and daily life unfolds much as it has for generations — women weaving Kinnauri shawls on handlooms, men tending orchards, elders gathered at the village devta temple. The village is the heart of a beautifully layered culture: the Raulane festival, with men dancing as Sauni spirits in red gacchi masks, and the spring Sazo cycle, when the palanquins of the village gods are laid open and temple doors close. Kinnaur's blend of Hindu and Buddhist practice is visible in every shrine and ritual.",
     "facts": [
@@ -180,22 +185,24 @@
       {
         "heading": "The lane up from Kalpa",
         "text": "Leave the main road and climb the paved lane that switchbacks between apple orchards and family homes. In autumn the trees hang heavy with Kalpa's famous apples; in spring the blossom turns the whole hillside white and pink.",
-        "image": "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?q=80&w=1200&auto=format&fit=crop"
+        "image": null
       },
       {
         "heading": "Heritage stone-and-wood homes",
         "text": "Roghi's houses are classic Kinnauri architecture — thick dry-stone walls, deodar timber frames, and layered slate roofs. Notice the carved doorframes and the grain stores raised on stilts. Many families still live in the same homes their great-grandparents did.",
-        "image": "https://images.unsplash.com/photo-1514222709107-a180c68d72b4?q=80&w=1200&auto=format&fit=crop"
+        "image": null
       },
       {
         "heading": "The devta temple & rituals",
         "text": "At the heart of the village stands the devta temple, the spiritual centre of Roghi. During Raulane, men in red gacchi masks dance ritual forms at the Santang deity temple for days on end; in spring's Sazo cycle, the palanquins of the gods are laid open and the temple doors close while villagers clean the floors. Ask a local about the Sauni spirits — the stories run deep.",
-        "image": "/asset/roghivillage.jpeg"
+        "image": "/asset/guide/temples.webp",
+        "photoAlt": "Roghi temple and the village roofs"
       },
       {
         "heading": "Shawls, orchards and the valley below",
         "text": "Watch weavers at the handloom producing Kinnauri shawls, their bright wool patterns unmistakable. As you loop back toward the ridge, stop where the terraces fall away to the Sutlej and the Kinner Kailash range rises beyond — the whole of Kinnaur's beauty in a single view.",
-        "image": "https://images.unsplash.com/photo-1544256718-3baf2e4c47bb?q=80&w=1200&auto=format&fit=crop"
+        "image": "/asset/guide/orchard.webp",
+        "photoAlt": "Blossom in a Kalpa orchard"
       }
     ],
     "months": [
@@ -241,8 +248,8 @@
     "tag": "Spiritual",
     "title": "Narayan-Nagini Temple",
     "desc": "Intricate wooden carvings blending local and Hindu mythology.",
-    "image": "/asset/naryanitmeple.webp",
-    "heroImage": "/asset/naryanitmeple.webp",
+    "image": "/asset/guide/narayan.webp",
+    "heroImage": "/asset/guide/narayan.webp",
     "tagline": "Marvel at the finest Kinnauri woodcraft in Kalpa — a pagoda temple carved with gods, nagas and local motifs.",
     "overview": "The Narayan-Nagini Temple in the heart of Kalpa is one of the finest surviving examples of Kinnauri woodcraft. Its multi-tiered pagoda roof, dark deodar walls and panels of intricate carving depict scenes from Hindu mythology blended with local Kinnauri motifs. Dedicated to Lord Narayan and Goddess Nagini, the temple has stood for centuries as a testament to the skill of Kinnauri artisans. A short walk away, the Hu-Bu-Lan-Car Gompa — a Buddhist monastery said to have been founded by the great translator Rinchensang-Po (950–1055 AD) — sits alongside, a living symbol of the Hindu-Buddhist syncretism that defines Kinnaur's spiritual life.",
     "facts": [
@@ -257,22 +264,24 @@
       {
         "heading": "The pagoda roof of Kalpa",
         "text": "From almost anywhere in Kalpa you can pick out the temple's stacked timber roofs, rising above the village rooftops. The layered pagoda silhouette is pure Kinnaur — the same form echoed in the region's monasteries. Walk toward it through the upper lanes and the carving detail grows clearer with every step.",
-        "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1200&auto=format&fit=crop"
+        "image": null
       },
       {
         "heading": "Carved panels & mythology",
         "text": "Up close, the temple is a museum of woodwork. Panels under the eaves show gods, nagas, and mythical scenes, while local motifs — snow peaks, ibex, and village life — are woven between the sacred figures. The pair of carved wooden doors at the sanctuary is the masterwork. Each panel repays a slow look.",
-        "image": "/asset/naryanitmeple.webp"
+        "image": "/asset/guide/carving.webp",
+        "photoAlt": "Carved wood at Narayan Nagini Temple"
       },
       {
         "heading": "Lord Narayan & Goddess Nagini",
         "text": "The temple is dedicated to Lord Narayan and Goddess Nagini, the serpent goddess — a form of worship that connects Kinnaur to both Hindu and older, animist mountain traditions. Offerings of flowers and butter lamps sit at the sanctum, and the priests trace the temple's lineage back through centuries of Kinnauri history.",
-        "image": "https://images.unsplash.com/photo-1498503182468-3b51cbb6cb24?q=80&w=1200&auto=format&fit=crop"
+        "image": null
       },
       {
         "heading": "Hu-Bu-Lan-Car Gompa beside it",
         "text": "Minutes away stands the Hu-Bu-Lan-Car Gompa, said to have been founded by Rinchensang-Po, the great 10th-century translator who brought Buddhism to western Tibet and Kinnaur. Its prayer wheels, murals and quiet courtyard sit in harmony with the Hindu temple — Hinduism and Buddhism sharing one ridge, as they have for a thousand years.",
-        "image": "https://images.unsplash.com/photo-1544256718-3baf2e4c47bb?q=80&w=1200&auto=format&fit=crop"
+        "image": "/asset/guide/spire.webp",
+        "photoAlt": "Buddhist temple against the peaks of Kinnaur"
       }
     ],
     "months": [

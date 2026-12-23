@@ -1,80 +1,104 @@
 [
   {
-    "id": "rakpa-regency",
-    "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=800&auto=format&fit=crop",
+    "id": "grand-shamba-la",
+    "title": "Grand Shamba-La",
     "type": "Hotel",
-    "badgeClass": "hotel-badge",
-    "title": "Hotel Rakpa Regency",
-    "desc": "Premium mountain-view property with private balconies facing the Kinnaur Kailash range.",
-    "priceFrom": 5600,
-    "availability": "Limited rooms this week",
-    "locationMap": "https://maps.google.com/?q=Kalpa",
-    "bookingUrl": "https://www.booking.com/",
-    "rating": 4.6
+    "area": "Saryo, Kalpa",
+    "desc": "On Roghi Road, with a choice of rooms overlooking the mountains and a restaurant on site.",
+    "image": "/asset/stays/shambala.webp",
+    "alt": "Grand Shamba-La lit up at dusk",
+    "bookingUrl": "https://www.makemytrip.com/hotels/grand_shamba_la_kalpa-details-kalpa.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.53514,
+      78.24943
+    ]
   },
   {
     "id": "kalpa-retreat",
-    "image": "https://images.unsplash.com/photo-1498503182468-3b51cbb6cb24?q=80&w=800&auto=format&fit=crop",
-    "type": "Retreat",
-    "badgeClass": "hotel-badge",
-    "title": "Kalpa Retreat",
-    "desc": "Comfort-focused stay amid apple orchards with curated local experiences.",
-    "priceFrom": 6200,
-    "availability": "Available",
-    "locationMap": "https://maps.google.com/?q=Kalpa+Retreat",
-    "bookingUrl": "https://www.booking.com/",
-    "rating": 4.5
-  },
-  {
-    "id": "whistling-pines",
-    "image": "https://images.unsplash.com/photo-1505691938895-1758d7bef511?q=80&w=800&auto=format&fit=crop",
-    "type": "Homestay",
-    "badgeClass": "homestay-badge",
-    "title": "Whistling Pines Homestay",
-    "desc": "Family-run homestay with authentic Kinnauri meals and orchard views.",
-    "priceFrom": 2400,
-    "availability": "Available",
-    "locationMap": "https://maps.google.com/?q=Whistling+Pines+Homestay+Kalpa",
-    "bookingUrl": "https://www.airbnb.com/",
-    "rating": 4.7
-  },
-  {
-    "id": "palmo-homestay",
-    "image": "https://images.unsplash.com/photo-1449844908441-8829872d2607?q=80&w=800&auto=format&fit=crop",
-    "type": "Homestay",
-    "badgeClass": "homestay-badge",
-    "title": "Palmo Homestay",
-    "desc": "Budget-friendly and warm, ideal for culture-focused backpackers.",
-    "priceFrom": 1800,
-    "availability": "Few rooms left",
-    "locationMap": "https://maps.google.com/?q=Palmo+Homestay+Kalpa",
-    "bookingUrl": "https://www.airbnb.com/",
-    "rating": 4.3
+    "title": "Hotel Kalpa Retreat",
+    "type": "Hotel",
+    "area": "Saryo, Kalpa",
+    "desc": "Wood-panelled rooms and large windows facing the mountains. Check the view listed for your room.",
+    "image": "/asset/stays/retreat.webp",
+    "alt": "Wood-lined double room at Hotel Kalpa Retreat",
+    "bookingUrl": "https://www.makemytrip.com/hotels/hotel_kalpa_retreat-details-kalpa.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.535738,
+      78.24965
+    ]
   },
   {
     "id": "zostel-kalpa",
-    "image": "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?q=80&w=800&auto=format&fit=crop",
-    "type": "Hostel",
-    "badgeClass": "hostel-badge",
     "title": "Zostel Kalpa",
-    "desc": "Social backpacker stay with dorms, private rooms, and community events.",
-    "priceFrom": 999,
-    "availability": "Available",
-    "locationMap": "https://maps.google.com/?q=Zostel+Kalpa",
-    "bookingUrl": "https://www.zostel.com/",
-    "rating": 4.4
+    "type": "Hostel",
+    "area": "Saryo, Kalpa",
+    "desc": "Shared dorms, private rooms and a café terrace. Zostel welcomes travellers aged 18 and over.",
+    "image": "/asset/stays/zostel.webp",
+    "alt": "Zostel Kalpa and its outdoor dining terrace",
+    "bookingUrl": "https://www.makemytrip.com/hotels/zostel_kalpa-details-kalpa.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.5308294,
+      78.2479366
+    ]
+  },
+  {
+    "id": "palmo-homestay",
+    "title": "Palmo Homestay",
+    "type": "Homestay",
+    "area": "Reckong Peo",
+    "desc": "A homestay below Kalpa with upper-floor rooms looking out over the mountains.",
+    "image": "/asset/stays/palmo.webp",
+    "alt": "Snow in the courtyard at Palmo Homestay",
+    "bookingUrl": "https://www.makemytrip.com/hotels/palmo_homestay-details-kalpa.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.537823,
+      78.2638
+    ]
+  },
+  {
+    "id": "rakpa-regency",
+    "title": "Hotel Rakpa Regency",
+    "type": "Hotel",
+    "area": "Roghi Road, Kalpa",
+    "desc": "A base on the road towards Roghi, with views across the valley to the Kinner Kailash range.",
+    "image": "/asset/stays/rakpa.webp",
+    "alt": "Hotel Rakpa Regency on the hillside above the valley",
+    "bookingUrl": "https://us.trip.com/hotels/kinnaur-hotel-detail-22798324/hotel-rakpa-regency/",
+    "provider": "Trip.com",
+    "coords": [
+      31.5313707,
+      78.2471844
+    ]
+  },
+  {
+    "id": "whistling-pines",
+    "title": "Whistling Pines Homestay",
+    "type": "Homestay",
+    "area": "Reckong Peo",
+    "desc": "A family-run stay with home cooking and forest views. Ask the hosts about meals before arrival.",
+    "image": "/asset/stays/pines.webp",
+    "alt": "Window overlooking the hills at Whistling Pines Homestay",
+    "bookingUrl": "https://www.makemytrip.com/hotels/whistling_pines_homestay-details-kalpa.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.534082,
+      78.27029
+    ]
   },
   {
     "id": "rudra-homestays",
-    "image": "https://images.unsplash.com/photo-1510798831971-661eb04b3739?q=80&w=800&auto=format&fit=crop",
-    "type": "Homestay",
-    "badgeClass": "homestay-badge",
     "title": "Rudra Homestays",
-    "desc": "Traditional stay option with peaceful location and local host guidance.",
-    "priceFrom": 2200,
-    "availability": "Available",
-    "locationMap": "https://maps.google.com/?q=Rudra+Homestay+Kalpa",
-    "bookingUrl": "https://www.airbnb.com/",
-    "rating": 4.2
+    "type": "Homestay",
+    "area": "Yuwaringi, Reckong Peo",
+    "desc": "Double rooms on Peo Kalpa Camp Road. The listing includes room facilities and meal options.",
+    "image": "/asset/stays/rudra.webp",
+    "alt": "Blue and white double room at Rudra Homestays",
+    "bookingUrl": "https://yatradham.org/rudra-homestay-kalpa.html",
+    "provider": "YatraDham",
+    "coords": null
   }
 ]
