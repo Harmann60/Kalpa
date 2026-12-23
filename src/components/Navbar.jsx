@@ -30,13 +30,7 @@ export default function Navbar({ openChat }) {
       onKeyDown={e => {
         if (open && e.key === 'Escape') { close(); toggle.current.focus(); }
       }}>
-      <Link className="wordmark" to="/" onClick={close}>
-        <svg viewBox="0 0 56 38" width="48" fill="currentColor" aria-hidden="true">
-          <circle cx="39" cy="8" r="4" />
-          <path fillRule="evenodd" d="M0 33 20 3l12 18 8-11 16 23H0Zm7-4 13-20-2 9 5-1 8 12-11-7-3 4-2-3Zm26-5 7-9-2 7 4-1 6 8-8-4-4 4Z"/>
-        </svg>
-        Kalpa
-      </Link>
+      <Link className="wordmark" to="/" onClick={close}>Kalpa</Link>
       <button className="menu-toggle" ref={toggle} aria-expanded={open} aria-controls="routes"
         aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
         <span /><span />
