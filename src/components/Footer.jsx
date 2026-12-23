@@ -5,7 +5,7 @@ import useContentData from '../hooks/useContentData';
 const LEGAL_COPY = {
     privacy: {
         title: 'Privacy Policy',
-        body: 'Kalpa Tourism does not sell or share visitor personal data. Any trip inquiry submitted through this site is used solely for responding to your travel questions. External booking links are governed by their respective privacy policies.',
+        body: 'KalpaGuide sends your message and recent conversation to OpenAI when AI replies are enabled. Please keep personal information out of chat. Reloading the page clears the conversation from this browser. Any trip inquiry submitted through this site is used solely for responding to your travel questions. External booking links are governed by their respective privacy policies.',
     },
     terms: {
         title: 'Terms of Service',

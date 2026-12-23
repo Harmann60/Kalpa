@@ -18,6 +18,9 @@ function localApiPlugin() {
           if (env.OPENAI_API_KEY && !process.env.OPENAI_API_KEY) {
             process.env.OPENAI_API_KEY = env.OPENAI_API_KEY;
           }
+          if (env.OPENAI_MODEL && !process.env.OPENAI_MODEL) {
+            process.env.OPENAI_MODEL = env.OPENAI_MODEL;
+          }
 
           const chunks = [];
           for await (const chunk of req) {

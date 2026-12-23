@@ -39,7 +39,7 @@ h3 { font-size: clamp(28px, 2.6vw, 40px); }
   letter-spacing: 0;
   padding: 14px 25px;
 }
-.btn-primary, .btn-primary:hover, .chat-widget-bubble, .chat-widget-bubble:hover { box-shadow: none; }
+.btn-primary, .btn-primary:hover { box-shadow: none; }
 .btn-primary:hover { background: #123c32; }
 .mast, .vista-foot {
   display: grid;
@@ -85,7 +85,13 @@ h3 { font-size: clamp(28px, 2.6vw, 40px); }
   transition: transform .3s;
 }
 .routes a:hover::after, .routes a.active::after { transform: scaleX(1); }
-.routes a:nth-child(n+6), .menu-toggle, .menu-chat { display: none; }
+.routes a:nth-child(n+6), .menu-toggle { display: none; }
+.menu-chat { padding-block: 10px; font: inherit; }
+.menu-chat:hover { text-decoration: underline; text-underline-offset: 6px; }
+@media (min-width: 961px) and (max-width: 1110px) {
+  .mast { grid-template-columns: auto 1fr auto; }
+  .routes { gap: 18px; justify-content: center; }
+}
 .plan-link {
   justify-self: end;
   gap: 18px;
@@ -168,7 +174,7 @@ h3 { font-size: clamp(28px, 2.6vw, 40px); }
 .descend { flex-direction: column; font-size: 10px; gap: 10px; letter-spacing: .2em; }
 .descend svg { transition: translate .3s; }
 .descend:hover svg { translate: 0 6px; }
-body:has(.mast.clear) .chat-widget-bubble:not(.active) { visibility: hidden; }
+body:has(.mast.clear) .chat-widget-bubble { visibility: hidden; }
 
 /* Village and walks */
 .village, .walks-list {
@@ -243,7 +249,6 @@ body:has(.mast.clear) .chat-widget-bubble:not(.active) { visibility: hidden; }
   .routes a, .menu-chat { border-top: 1px solid var(--border-subtle); }
   .menu-chat { display: block; width: 100%; font: inherit; padding: 10px 0; text-align: left; }
   .chat-widget-bubble { display: none; }
-  .chat-widget-panel { bottom: 16px; }
   .routes a::after { display: none; }
   .routes a.active { color: var(--accent-primary); }
   .menu-toggle { display: grid; align-content: center; gap: 7px; width: 42px; height: 44px; justify-content: center; order: 2; margin-right: -9px; }
@@ -299,9 +304,6 @@ body:has(.mast.clear) .chat-widget-bubble:not(.active) { visibility: hidden; }
 @media (max-width: 720px) {
   .detail-facts, .month-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
   .fact-card, .month-card { padding: 14px 12px; overflow-wrap: anywhere; }
-}
-@media (max-width: 480px) {
-  .chat-widget-panel { bottom: 0; height: 100dvh; }
 }
 .detail-cta__actions .btn-primary { background: var(--bg-base); color: var(--text-primary); }
 
