@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 const contentCache = new Map();
 const pendingRequests = new Map();
 
-function fetchJsonCached(path) {
+export function fetchJsonCached(path) {
   if (contentCache.has(path)) {
     return Promise.resolve(contentCache.get(path));
   }

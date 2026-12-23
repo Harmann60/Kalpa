@@ -1,58 +1,35 @@
-import { useState, useRef, useEffect, Fragment } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import Arrow from './Arrow';
 import { trackEvent } from '../utils/analytics';
+import { askGuide, conversationInput } from '../chat/conversation';
+import { guidePath } from '../chat/guide';
+import { questionLimit } from '../chat/stream';
+import './chat.css';
 
-const WELCOME_MESSAGE = {
-  id: 'welcome',
-  role: 'assistant',
-  content:
-    "Hi! I'm **KalpaGuide** — your assistant for exploring Kalpa and Kinnaur. Ask me anything about treks, stays, festivals, weather, or trip planning.",
+const suggestions = [
+  'Plan two days in Kalpa',
+  'Which homestays have mountain views?',
+  'When is the Raulane festival?',
+];
+
+const icons = {
+  chat: 'M21 14a3 3 0 0 1-3 3H9l-6 4V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3z M8 8h8 M8 12h5',
+  expand: 'M14 4h6v6 M20 4l-7 7 M10 20H4v-6 M4 20l7-7',
+  shrink: 'M20 10h-6V4 M14 10l7-7 M4 14h6v6 M10 14l-7 7',
+  close: 'M5 5l14 14M19 5L5 19',
+  new: 'M12 4v16M4 12h16',
+  copy: 'M8 8h12v13H8z M15 5V3H3v13h2',
+  check: 'M4 12l5 5L20 6',
+  retry: 'M4 10a8 8 0 1 1 1 7 M4 4v6h6',
 };
 
-const SUGGESTIONS = [
-  'What are the best treks near Kalpa?',
-  'Tell me about the Raulane festival',
-  'Recommend budget stays',
-  'How do I get to Kalpa?',
-];
-
-const LOCAL_GUIDE_TOPICS = [
-  {
-    keywords: ['trek', 'hike', 'chakka', 'meadow', 'roghi', 'temple', 'see', 'do', 'experience'],
-    reply:
-      'Top experiences in Kalpa:\n- **Chakka Meadows Hike** — 3 km (one way) forest & stream climb to 3,800 m facing Kinner Kailash.\n- **Roghi Cliff Viewpoint** — 4 km drive to dramatic Sutlej gorge sunset views.\n- **Roghi Village Walk** & **Narayan-Nagini Temple** — heritage wooden architecture and orchards.\nExplore full guides on [Experiences](/experiences).',
-  },
-  {
-    keywords: ['festival', 'event', 'raulane', 'sazo', 'phagul', 'tribal', 'culture'],
-    reply:
-      'Key cultural events in Kalpa:\n- **Sazo & Phagul** (Jan–Feb): Sacred winter-to-spring village rituals.\n- **Raulane Festival**: 5–7 day ceremony where men in red *gacchi* masks dance as Sauni spirits.\n- **National Tribal Festival** (Oct 30–31): Folk dances, wood carvings, and weaving in Reckong Peo.\nSee the calendar on [Events](/events).',
-  },
-  {
-    keywords: ['stay', 'hotel', 'homestay', 'hostel', 'zostel', 'budget', 'price', 'room', 'book'],
-    reply:
-      'For shared dorms, look at Zostel Kalpa or The Alpine Nest in Reckong Peo. For a homestay near Reckong Peo, try Palmo, Himnest or Whistling Pines. See [all stays](/stays) for property photos and booking links. Choose your dates there for current rates.',
-  },
-  {
-    keywords: ['reach', 'route', 'bus', 'train', 'flight', 'hrtc', 'shimla', 'permit', 'ilp', 'weather', 'pack', 'get to'],
-    reply:
-      'Getting to Kalpa:\n- **Primary route**: Shimla–Kinnaur via NH5 (gradual acclimatization; overnight HRTC buses run to Reckong Peo, 10 km from Kalpa).\n- **Permits**: Indian citizens need no permit; foreign nationals need an Inner Line Permit only beyond Reckong Peo toward Spiti.\nCheck seasonal advice & routes on [Planning](/planning).',
-  },
-  {
-    keywords: ['contact', 'phone', 'email', 'office', 'help', 'desk'],
-    reply:
-      'You can reach the Kalpa Tourism Information Desk daily (9 AM – 6 PM) at **+91 78000 12345** or **travel@kalpa-tourism.in**, or send a trip inquiry on [Contact](/contact).',
-  },
-];
-
-function getLocalFallbackReply(query) {
-  const lower = query.toLowerCase();
-  const match = LOCAL_GUIDE_TOPICS.find((topic) =>
-    topic.keywords.some((kw) => lower.includes(kw))
-  );
-  if (match) return match.reply;
-
+function Icon({ name, size = 19 }) {
   return (
-    "I'm currently running in offline guide mode, but I can still help! Try asking about **treks**, **stays**, **festivals**, **routes & permits**, or visit [Experiences](/experiences), [Stays](/stays), and [Planning](/planning)."
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={icons[name]} />
+    </svg>
   );
 }
 
@@ -76,23 +53,11 @@ function renderInlineFormatting(text, onNavigate) {
       const linkMatch = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(token);
       if (linkMatch) {
         const [, label, href] = linkMatch;
-        if (href.startsWith('/')) {
+        if (guidePath.test(href)) {
           parts.push(
             <Link key={match.index} to={href} className="chat-inline-link" onClick={onNavigate}>
               {label}
             </Link>
-          );
-        } else if (/^https?:\/\//i.test(href)) {
-          parts.push(
-            <a
-              key={match.index}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="chat-inline-link"
-            >
-              {label}
-            </a>
           );
         } else {
           parts.push(label);
@@ -152,262 +117,197 @@ function FormattedMessage({ text, onNavigate }) {
   return <>{blocks}</>;
 }
 
+function CopyReply({ text }) {
+  const [notice, setNotice] = useState('');
+  useEffect(() => {
+    if (!notice) return;
+    const timeout = setTimeout(() => setNotice(''), 2000);
+    return () => clearTimeout(timeout);
+  }, [notice]);
+  return (
+    <button type="button" onClick={async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        setNotice('Copied');
+      } catch {
+        setNotice('Select text to copy');
+      }
+    }}>
+      <Icon name={notice === 'Copied' ? 'check' : 'copy'} size={16} />
+      {notice || 'Copy'}
+    </button>
+  );
+}
+
+function Reply({ turn, onNavigate, onRetry }) {
+  const { question, answer, status, limited } = turn;
+  return (
+    <article className="chat-turn">
+      <p className="chat-question">{question}</p>
+      <div className="chat-answer" aria-busy={status === 'writing'}>
+        {status === 'waiting' && <span className="chat-wait" role="status">Thinking…</span>}
+        {status === 'local' && (
+          <p className="chat-source">
+            {limited ? 'AI limit reached. Try again in a minute.' : 'AI unavailable.'} Showing the site guide.
+          </p>
+        )}
+        {answer && <FormattedMessage text={answer} onNavigate={onNavigate} />}
+        {status === 'stopped' && <p className="chat-note">Reply stopped.</p>}
+        {status === 'failed' && <p className="chat-note">The connection ended mid-reply.</p>}
+        {status === 'writing' || status === 'waiting' ? null : (
+          <div className="chat-tools">
+            {status === 'done' && <span>GPT</span>}
+            {answer && <CopyReply text={answer} />}
+            {onRetry && (
+              <button type="button" onClick={onRetry}>
+                <Icon name="retry" size={16} />{status === 'done' ? 'Regenerate' : 'Try again'}
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
+
 export default function ChatWidget({ isOpen, setIsOpen }) {
-  const [messages, setMessages] = useState([WELCOME_MESSAGE]);
+  const [turns, setTurns] = useState([]);
   const [input, setInput] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-  const messagesEndRef = useRef(null);
+  const [expanded, setExpanded] = useState(false);
+  const panel = useRef(null);
   const inputRef = useRef(null);
-  const panelRef = useRef(null);
-  const bubbleRef = useRef(null);
+  const scroller = useRef(null);
+  const follow = useRef(true);
+  const active = useRef(null);
+  const busy = ['waiting', 'writing'].includes(turns.at(-1)?.status);
 
   useEffect(() => {
-    if (isOpen) messagesEndRef.current?.scrollIntoView({ behavior: 'instant', block: 'nearest' });
-  }, [messages, isOpen]);
-
-  useEffect(() => {
+    const dialog = panel.current;
     if (isOpen) {
-      const timer = setTimeout(() => inputRef.current?.focus(), 200);
-      return () => clearTimeout(timer);
+      dialog.showModal();
+      inputRef.current.focus({ preventScroll: true });
     }
-    return undefined;
+    return () => dialog.close();
   }, [isOpen]);
 
+  useEffect(() => () => active.current?.abort(), []);
+
   useEffect(() => {
-    if (!isOpen) return undefined;
+    const el = scroller.current;
+    if (isOpen && follow.current) el.scrollTop = el.scrollHeight;
+  }, [isOpen, turns, expanded]);
 
-    function handleClickOutside(e) {
-      if (panelRef.current && !panelRef.current.contains(e.target)) {
-        if (bubbleRef.current && bubbleRef.current.contains(e.target)) return;
-        setIsOpen(false);
-      }
-    }
+  function stop() {
+    if (!active.current) return;
+    active.current.abort();
+    active.current = null;
+    setTurns(prev => [...prev.slice(0, -1), { ...prev.at(-1), status: 'stopped' }]);
+    inputRef.current.focus();
+  }
 
-    function handleEscape(e) {
-      if (e.key === 'Escape') {
-        setIsOpen(false);
-        const trigger = bubbleRef.current?.offsetWidth ? bubbleRef.current : document.querySelector('.menu-toggle');
-        trigger?.focus();
-      }
-    }
-
-    document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('keydown', handleEscape);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('keydown', handleEscape);
-    };
-  }, [isOpen, setIsOpen]);
-
-  async function sendMessage(text) {
-    const userMessage = { role: 'user', content: text };
-    const newMessages = [...messages, userMessage];
-    const apiMessages = newMessages
-      .filter((msg) => msg.id !== 'welcome')
-      .map(({ role, content }) => ({ role, content }));
-
-    setMessages(newMessages);
+  function reset() {
+    stop();
+    setTurns([]);
     setInput('');
-    setIsLoading(true);
-    trackEvent('chat_message_sent', { messageCount: apiMessages.length });
+    inputRef.current.focus();
+  }
 
+  async function send(text, retry = false) {
+    const question = text.trim();
+    if (!question || active.current) return;
+    const previous = retry ? turns.slice(0, -1) : turns;
+    const messages = conversationInput(previous, question);
+    const controller = new AbortController();
+    active.current = controller;
+    follow.current = true;
+    if (!retry) setInput('');
+    inputRef.current.focus();
+    const update = reply => {
+      if (active.current === controller) setTurns([...previous, { question, ...reply }]);
+    };
+    update({ status: 'waiting', answer: '' });
+    trackEvent('chat_message_sent', { messageCount: messages.length });
     try {
-      const res = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: apiMessages }),
-      });
-
-      if (!res.ok || !res.body) {
-        const fallbackText = getLocalFallbackReply(text);
-        setMessages([...newMessages, { role: 'assistant', content: fallbackText }]);
-        return;
-      }
-
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      let assistantContent = '';
-      let buffer = '';
-
-      setMessages([...newMessages, { role: 'assistant', content: '' }]);
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-
-        buffer += decoder.decode(value, { stream: true });
-        const lines = buffer.split('\n');
-        buffer = lines.pop() || '';
-
-        for (const line of lines) {
-          const trimmed = line.trim();
-          if (!trimmed.startsWith('data: ')) continue;
-          const data = trimmed.slice(6);
-          if (data === '[DONE]') break;
-          try {
-            const parsed = JSON.parse(data);
-            if (parsed.content) {
-              assistantContent += parsed.content;
-              setMessages([...newMessages, { role: 'assistant', content: assistantContent }]);
-            }
-          } catch {
-            // Skip incomplete or malformed SSE JSON frame
-          }
-        }
-      }
-
-      if (!assistantContent) {
-        setMessages([...newMessages, { role: 'assistant', content: getLocalFallbackReply(text) }]);
-      }
-    } catch {
-      setMessages([
-        ...newMessages,
-        { role: 'assistant', content: getLocalFallbackReply(text) },
-      ]);
+      await askGuide(messages, controller.signal, update);
     } finally {
-      setIsLoading(false);
+      if (active.current === controller) active.current = null;
     }
   }
 
-  function handleSubmit(e) {
-    e.preventDefault();
-    const trimmed = input.trim();
-    if (!trimmed || isLoading) return;
-    sendMessage(trimmed);
-  }
-
-  function handleSuggestionClick(text) {
-    if (isLoading) return;
-    sendMessage(text);
-  }
-
-  function handleKeyDown(e) {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      handleSubmit(e);
-    }
-  }
-
-  function handleReset() {
-    if (isLoading) return;
-    setMessages([WELCOME_MESSAGE]);
-  }
+  const close = () => setIsOpen(false);
 
   return (
     <>
-      <button
-        ref={bubbleRef}
-        type="button"
-        className={`chat-widget-bubble ${isOpen ? 'active' : ''}`}
-        onClick={() => setIsOpen((prev) => !prev)}
-        aria-label={isOpen ? 'Close KalpaGuide chat' : 'Open KalpaGuide chat'}
-        aria-expanded={isOpen}
-      >
-        {isOpen ? (
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        ) : (
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-          </svg>
-        )}
+      <button type="button" className="chat-widget-bubble" onClick={() => setIsOpen(true)}
+        title="Ask KalpaGuide" aria-label="Open KalpaGuide chat" aria-haspopup="dialog" aria-expanded={isOpen}>
+        <Icon name="chat" size={25} />
       </button>
+      <dialog ref={panel} data-lenis-prevent="" aria-labelledby="chat-title"
+        className={'chat-widget-panel' + (expanded ? ' expanded' : '')}
+        onCancel={close} onClick={e => {
+          if (e.target !== panel.current) return;
+          const rect = e.target.getBoundingClientRect();
+          if (e.clientX < rect.left || e.clientX > rect.right ||
+              e.clientY < rect.top || e.clientY > rect.bottom) close();
+        }}>
+        <header className="chat-heading">
+          <span id="chat-title">KalpaGuide</span>
+          {turns.length > 0 &&
+            <button type="button" aria-label="New chat" title="New chat" onClick={reset}><Icon name="new" /></button>}
+          <button type="button" className="chat-resize" onClick={() => setExpanded(!expanded)}
+            aria-label={expanded ? 'Collapse chat' : 'Expand chat'} title={expanded ? 'Collapse chat' : 'Expand chat'}>
+            <Icon name={expanded ? 'shrink' : 'expand'} />
+          </button>
+          <button type="button" aria-label="Close chat" title="Close chat" onClick={close}><Icon name="close" /></button>
+        </header>
 
-      <div
-        ref={panelRef}
-        className={`chat-widget-panel ${isOpen ? 'open' : ''}`}
-        role="dialog"
-        aria-modal="false"
-        aria-label="KalpaGuide Tourism Assistant"
-        aria-hidden={!isOpen} inert={!isOpen} data-lenis-prevent=""
-      >
-        <div className="chat-panel-header">
-          <div className="chat-panel-header-info">
-            <div className="chat-avatar">K</div>
-            <div>
-              <h4 className="chat-panel-title">KalpaGuide</h4>
-              <span className="chat-panel-status">Kalpa Travel Assistant</span>
+        <div ref={scroller} className="chat-scroll" onScroll={e => {
+          const el = e.currentTarget;
+          follow.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60;
+        }}>
+          {turns.length === 0 ? (
+            <div className="chat-welcome">
+              <h2>What would you<br />like to <em>explore?</em></h2>
+              {suggestions.map(prompt => (
+                <button key={prompt} type="button" onClick={() => send(prompt)}>
+                  {prompt} <Arrow angle={-45} size={17} />
+                </button>
+              ))}
             </div>
-          </div>
-          <div className="chat-panel-actions">
-            {messages.length > 1 ? (
-              <button
-                type="button"
-                className="chat-panel-reset"
-                onClick={handleReset}
-                disabled={isLoading}
-                aria-label="Clear conversation"
-              >
-                Clear
-              </button>
-            ) : null}
-            <button
-              type="button"
-              className="chat-panel-close"
-              onClick={() => setIsOpen(false)}
-              aria-label="Close chat"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <div className="chat-panel-messages">
-          {messages.map((msg, i) => (
-            <Fragment key={msg.id || i}>
-              <div className={`chat-msg ${msg.role}`}>
-                {msg.role === 'assistant' && <div className="chat-msg-avatar">K</div>}
-                <div className="chat-msg-bubble">
-                  <FormattedMessage text={msg.content} onNavigate={() => setIsOpen(false)} />
-                </div>
-              </div>
-            </Fragment>
-          ))}
-          {isLoading && messages[messages.length - 1]?.role === 'user' && (
-            <div className="chat-msg assistant">
-              <div className="chat-msg-avatar">K</div>
-              <div className="chat-msg-bubble typing">
-                <span></span><span></span><span></span>
-              </div>
+          ) : (
+            <div role="log" aria-label="Conversation" aria-busy={busy}>
+              {turns.map((turn, i) => (
+                <Reply key={i} turn={turn} onNavigate={close}
+                  onRetry={!busy && i === turns.length - 1 ? () => send(turn.question, true) : null} />
+              ))}
             </div>
           )}
-          <div ref={messagesEndRef} />
         </div>
 
-        {messages.length <= 1 && (
-          <div className="chat-suggestions">
-            {SUGGESTIONS.map((s, i) => (
-              <button key={i} type="button" className="chat-suggestion-btn" onClick={() => handleSuggestionClick(s)}>
-                {s}
+        <form className="chat-compose" onSubmit={event => { event.preventDefault(); send(input); }}>
+          <div className="chat-field">
+            <textarea rows={1} ref={inputRef} aria-label="Message KalpaGuide" maxLength={questionLimit}
+              placeholder={turns.at(-1)?.status === 'done' ? 'Ask a follow-up…' : 'Ask about Kalpa…'}
+              value={input} onChange={e => setInput(e.target.value)}
+              onKeyDown={e => {
+                if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                  e.preventDefault();
+                  send(input);
+                }
+              }} />
+            {busy ? (
+              <button key="stop" type="button" aria-label="Stop generating" title="Stop generating" onClick={stop}>
+                <span className="chat-stop" />
               </button>
-            ))}
+            ) : (
+              <button key="send" type="submit" disabled={!input.trim()} aria-label="Send message" title="Send message">
+                <Arrow angle={-90} />
+              </button>
+            )}
           </div>
-        )}
-
-        <form className="chat-panel-input" onSubmit={handleSubmit}>
-          <input
-            ref={inputRef}
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder="Ask about Kalpa..."
-            disabled={isLoading}
-            className="chat-input-field"
-          />
-          <button type="submit" className="chat-send-btn" disabled={!input.trim() || isLoading} aria-label="Send message">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="22" y1="2" x2="11" y2="13" />
-              <polygon points="22 2 15 22 11 13 2 9 22 2" />
-            </svg>
-          </button>
+          <p>AI replies use OpenAI. Keep personal details private.</p>
         </form>
-      </div>
+      </dialog>
     </>
   );
 }

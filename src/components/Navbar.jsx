@@ -39,7 +39,7 @@ export default function Navbar({ openChat }) {
         {routes.map(([to, name]) => (
           <NavLink key={to} to={to} onClick={close}>{name}</NavLink>
         ))}
-        <button className="menu-chat" onClick={() => { close(); openChat(); }}>Ask KalpaGuide</button>
+        <button className="menu-chat" aria-haspopup="dialog" onClick={() => { if (open) toggle.current.focus(); close(); openChat(); }}>Ask KalpaGuide</button>
       </div>
       <Link className="plan-link" to="/planning" onClick={close}>Plan your trip <Arrow angle={-45} size={18}/></Link>
     </nav>
