@@ -381,7 +381,7 @@ body:has(.mast.clear) .chat-widget-bubble:not(.active) { visibility: hidden; }
 .festival h2 { font-size: clamp(38px, 4vw, 68px); margin-block: 18px; }
 .festival p { font-size: 17px; line-height: 1.72; }
 #events .container > div:nth-child(even) .festival figure { order: 1; }
-#events .container > div:nth-child(4) img { object-position: 26%; }
+.festival img[src$="/raulane-festival.webp"] { height: auto; max-height: 630px; object-fit: contain; }
 
 /* Property index */
 .lodging-heading, .lodging-tools, .lodging-links, .lodging-area {

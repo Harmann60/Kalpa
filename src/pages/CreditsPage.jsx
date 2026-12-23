@@ -50,7 +50,6 @@ const photos = [
   ["Narayan Nagini Temple, Kinnaur.jpg", "Tanvi.sharmaaa", "BY 4.0"],
   ["Narayana Temple in Roghi village, Himachal Pradesh.jpg", "Amitabha Gupta"],
   ["Kalpa suicide point.jpg", "Rahulraees"],
-  ["KINNAURI FOLK DRESS.jpg", "Negiatul27"],
   ["Kayang At Mt. piri.jpg", "Lokesh negi"],
   ["Raulane-festival-kinnaur-valley-landscape-1536x807.webp", "Hnn24x7", "CC0 1.0"],
 ];
@@ -85,6 +84,7 @@ export default function CreditsPage() {
             </li>
           ))}
         </ul>
+        <p>The Raulane Festival portrait was supplied to Kalpa Tourism.</p>
         <p>Additional photographs of Chakka Meadows and the road to Roghi come from the original Kalpa Tourism site.</p>
         <h2>Places to stay</h2>
         <p>Property photographs come from the listings below. Rights remain with the respective photographers and property owners.</p>
