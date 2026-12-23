@@ -225,9 +225,8 @@ export default function ItineraryBuilder() {
       <div className="container">
         <div className="itinerary-header">
           <div>
-            <span className="section-eyebrow">Interactive Planner</span>
-            <h2 className="text-gradient">Build Your Kalpa Itinerary.</h2>
-            <p className="subtitle">Customize your trip length, season, and pace to get a ready-to-use Himalayan plan.</p>
+            <h2 className="text-gradient">Your Kalpa itinerary</h2>
+            <p className="subtitle">Choose the length, season and pace of your visit.</p>
           </div>
           <button type="button" className="btn-outline" onClick={handleCopy}>
             {copied ? '✓ Itinerary Copied' : 'Copy Plan'}

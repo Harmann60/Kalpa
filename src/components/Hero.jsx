@@ -1,88 +1,85 @@
-import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
+import { Link } from 'react-router-dom';
+import Arrow from './Arrow';
+
+const views = [
+  { image: 'kalpa', title: 'Kalpa Village', alt: 'Clouds lifting above the temple roofs and snow peaks of Kalpa' },
+  { image: 'dusk', title: 'Kinner Kailash', alt: 'Sunset turning the Kinner Kailash range gold' },
+  { image: 'flags', title: 'Kinnaur Valley', alt: 'Prayer flags above the valley in the mist' },
+];
 
 export default function Hero() {
-    const heroRef = useRef(null);
+  const scene = useRef(null);
+  const film = useRef(null);
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
 
-    useEffect(() => {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            return undefined;
-        }
+  useLayoutEffect(() => {
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from('.vista-copy > *', {
+        opacity: 0, y: 24, duration: 1.1, stagger: 0.1, ease: 'power3.out', clearProps: 'all',
+      });
+      gsap.from('.vista-landscape', { scale: 1.065, duration: 2.4, ease: 'power2.out' });
+      const scroll = { trigger: scene.current, start: 'top top', end: 'bottom top', scrub: true };
+      gsap.to('.vista-landscape', { yPercent: 22, ease: 'none', scrollTrigger: scroll });
+      gsap.to('.vista-copy', { yPercent: -22, opacity: 0, ease: 'none',
+        scrollTrigger: { ...scroll, end: '65% top' } });
+    }, scene);
+    return () => media.revert();
+  }, []);
 
-        const ctx = gsap.context(() => {
-            const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  function changeView(step) {
+    const next = (index + step + views.length) % views.length;
+    setIndex(next);
+  }
 
-            tl.fromTo('.hero-video',
-                { scale: 1.12, filter: 'brightness(1.4)' },
-                { scale: 1, filter: 'brightness(1)', duration: 1.8, ease: 'power2.out' }
-            )
-            .fromTo('.hero-overlay',
-                { opacity: 0 },
-                { opacity: 1, duration: 1.2 },
-                '-=1.2'
-            )
-            .fromTo('.hero-title',
-                { opacity: 0, y: 80, scale: 0.92, clipPath: 'inset(0 0 100% 0)' },
-                { opacity: 1, y: 0, scale: 1, clipPath: 'inset(0 0 0% 0)', duration: 1.3 },
-                '-=0.4'
-            )
-            .fromTo('.hero-tagline',
-                { opacity: 0, y: 30, rotateX: -15 },
-                { opacity: 1, y: 0, rotateX: 0, duration: 0.8 },
-                '-=0.4'
-            )
-            .fromTo('.hero-subtitle',
-                { opacity: 0, y: 20 },
-                { opacity: 1, y: 0, duration: 0.8 },
-                '-=0.3'
-            )
-            .fromTo('.hero-scroll-cue',
-                { opacity: 0, y: 10 },
-                { opacity: 1, y: 0, duration: 0.8 },
-                '-=0.2'
-            );
-
-            gsap.to('.hero-scroll-cue__line', {
-                scaleY: 0.4,
-                opacity: 0.3,
-                duration: 1.2,
-                repeat: -1,
-                yoyo: true,
-                ease: 'sine.inOut',
-            });
-        }, heroRef);
-
-        return () => ctx.revert();
-    }, []);
-
-    return (
-        <header className="hero" ref={heroRef}>
-            <video
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="metadata"
-                poster="/asset/kalpabg.jpg"
-                className="hero-video"
-            >
-                <source src="/asset/bg.mp4" type="video/mp4" />
-            </video>
-            <div className="hero-overlay" />
-            <div className="hero-content hero-content--visible">
-                <h1 className="hero-title">KALPA</h1>
-                <p className="hero-tagline">2,960m above sea level</p>
-                <p className="hero-subtitle">Where the sacred Kinner Kailash touches the sky.</p>
-                <div className="hero-cta-row">
-                    <Link to="/experiences" className="btn-primary">Explore Guides</Link>
-                    <Link to="/planning#itinerary-builder" className="btn-outline hero-btn-light">Build Itinerary</Link>
-                </div>
-            </div>
-            <div className="hero-scroll-cue">
-                <div className="hero-scroll-cue__line" />
-                <span className="hero-scroll-cue__text">Scroll to discover</span>
-            </div>
-        </header>
-    );
+  return (
+    <header className="vista" ref={scene} aria-label="Views of Kalpa">
+      <div className="vista-landscape">
+        {views.map(({ image, alt }, i) => (
+          <img key={image} alt={alt} aria-hidden={i !== index}
+            fetchPriority={i === 0 ? 'high' : 'low'} src={'/asset/' + image + '.webp'}
+            className={image + (index === i ? ' current' : '')} />
+        ))}
+      </div>
+      <div className="vista-copy">
+        <p className="province">Kinnaur, Himachal Pradesh</p>
+        <h1>Kalpa</h1>
+        <button className="film-launch" onClick={() => {
+          setPlaying(true);
+          film.current.showModal();
+        }}>
+          <span><svg viewBox="0 0 24 24" width="19" fill="currentColor" aria-hidden="true">
+            <path d="M6 4q0-2 2-1l13 8q2 1 0 2L8 21q-2 1-2-1Z" />
+          </svg></span>
+          Watch the film
+        </button>
+      </div>
+      <div className="vista-foot">
+        <div aria-live="polite" className="view-title">
+          <svg width="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+          </svg>
+          {views[index].title}
+        </div>
+        <Link to="/#village" className="descend">Scroll to explore <Arrow angle={90} size={24}/></Link>
+        <div className="view-controls">
+          <span aria-hidden="true">0{index + 1}</span>
+          <div className="view-track"><i style={{ width: (index + 1) * 100 / views.length + '%' }}/></div>
+          <span aria-hidden="true">0{views.length}</span>
+          <button aria-label="Previous view" onClick={() => changeView(-1)}><Arrow angle={180}/></button>
+          <button aria-label="Next view" onClick={() => changeView(1)}><Arrow/></button>
+        </div>
+      </div>
+      <dialog ref={film} data-lenis-prevent="" aria-label="Kalpa film by Hippiefarer"
+        onClose={() => setPlaying(false)} onClick={e => { if (e.target === film.current) film.current.close(); }}>
+        <div><p>Kalpa · A film by Hippiefarer</p>
+          <button onClick={() => film.current.close()} aria-label="Close film">×</button>
+        </div>
+        {playing && <video controls autoPlay playsInline src="/asset/bg.mp4" />}
+      </dialog>
+    </header>
+  );
 }

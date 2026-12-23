@@ -8,28 +8,16 @@ export default function Experiences() {
     return (
         <section id="destinations" className="section">
             <div className="container reveal">
-                <h2>Top Experiences.</h2>
-                <p className="subtitle">Discover the most inspiring activities and sights in Kalpa.</p>
+                <h2>Walks & viewpoints</h2>
+                <p className="subtitle">Choose a trail, a temple or a village walk.</p>
 
                 {isLoading ? <p className="form-feedback">Loading experiences...</p> : null}
                 {error ? <p className="form-feedback form-feedback-error">{error}</p> : null}
 
-                <div className="gallery-grid">
-                    {experiencesData.map((dest) => (
-                        <Link
-                            key={dest.id}
-                            to={`/experiences/${dest.id}`}
-                            className={`gallery-grid-item ${dest.itemClass}`}
-                            style={{ textDecoration: 'none' }}
-                        >
-                            <ExperienceCard
-                                image={dest.image}
-                                tag={dest.tag}
-                                title={dest.title}
-                                desc={dest.desc}
-                                meta={dest.meta}
-                                facts={dest.facts}
-                            />
+                <div className="guides">
+                    {experiencesData.map(dest => (
+                        <Link key={dest.id} to={'/experiences/' + dest.id}>
+                            <ExperienceCard {...dest} />
                         </Link>
                     ))}
                 </div>

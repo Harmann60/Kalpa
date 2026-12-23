@@ -92,8 +92,8 @@ export default function ContactSection() {
   return (
     <section id="contact" className="section">
       <div className="container reveal">
-        <h2>Plan & Contact.</h2>
-        <p className="subtitle">Talk to the Kalpa travel desk for booking and route assistance.</p>
+        <h2>Contact the travel desk</h2>
+        <p className="subtitle">Prepare an inquiry here, then send it from your email app.</p>
         {isLoading ? <p className="form-feedback">Loading contact details...</p> : null}
         {error ? <p className="form-feedback form-feedback-error">{error}</p> : null}
 
