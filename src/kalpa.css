@@ -519,6 +519,13 @@ body:has(.mast.clear) .chat-widget-bubble:not(.active) { visibility: hidden; }
   .atlas-focus h3 { font-size: 27px; }
   .atlas-focus p { font-size: 14px; }
 }
+@media (max-width: 360px) {
+  .mast { gap: 9px; }
+  .wordmark { font-size: 26px; }
+  .plan-link { padding-inline: 12px; white-space: nowrap; }
+  .view-title { font-size: 19px; }
+  .switches { gap: 12px; }
+}
 @media (max-height: 560px) and (orientation:landscape) {
   .vista h1 { font-size: 125px; }
   .view-title { font-size: 19px; }
