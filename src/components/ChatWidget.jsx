@@ -30,7 +30,7 @@ const LOCAL_GUIDE_TOPICS = [
   {
     keywords: ['stay', 'hotel', 'homestay', 'hostel', 'zostel', 'budget', 'price', 'room', 'book'],
     reply:
-      'For shared dorms, look at Zostel Kalpa. For a homestay near Reckong Peo, try Palmo, Rudra or Whistling Pines. See [all stays](/stays) for property photos and booking links. Choose your dates there for current rates.',
+      'For shared dorms, look at Zostel Kalpa or The Alpine Nest in Reckong Peo. For a homestay near Reckong Peo, try Palmo, Himnest or Whistling Pines. See [all stays](/stays) for property photos and booking links. Choose your dates there for current rates.',
   },
   {
     keywords: ['reach', 'route', 'bus', 'train', 'flight', 'hrtc', 'shimla', 'permit', 'ilp', 'weather', 'pack', 'get to'],

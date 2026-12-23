@@ -1279,7 +1279,7 @@ select:focus-visible {
 .experience-detail__hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0.1) 100%);
+  background: linear-gradient(0deg, #051719b8, #04151444 70%, transparent), linear-gradient(80deg, #07141670, transparent 85%);
 }
 
 .experience-detail__hero-content {
@@ -1319,9 +1319,9 @@ select:focus-visible {
 
 .experience-detail__subtitle {
   font-size: 1.05rem;
-  color: rgba(255,255,255,0.85);
+  color: #fff;
   font-family: var(--font-sans);
-  font-weight: 300;
+  font-weight: 400;
   margin: 0;
   max-width: 620px;
   line-height: 1.6;

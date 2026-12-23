@@ -93,7 +93,7 @@ export default function ContactSection() {
   return (
     <section id="contact" className="section">
       <div className="container reveal">
-        <PageHeading image="kalpa">Contact the travel desk</PageHeading>
+        <PageHeading image="guide/chini">Contact the travel desk</PageHeading>
         <p className="subtitle">Prepare an inquiry here, then send it from your email app.</p>
         {isLoading ? <p className="form-feedback">Loading contact details...</p> : null}
         {error ? <p className="form-feedback form-feedback-error">{error}</p> : null}
@@ -148,7 +148,7 @@ export default function ContactSection() {
               <option value="">General Kalpa Trip Inquiry</option>
               {staysData.map((stay) => (
                 <option key={stay.id} value={stay.id}>
-                  {stay.title} ({stay.type} · ₹{stay.priceFrom}/night)
+                  {stay.title} ({stay.type} · {stay.area})
                 </option>
               ))}
             </select>

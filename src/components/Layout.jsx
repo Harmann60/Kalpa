@@ -16,7 +16,7 @@ const ROUTE_META = {
     },
     '/experiences': {
         title: 'Experiences & Guides | Kalpa Tourism',
-        description: 'Explore Chakka Meadows, Roghi Cliff, Roghi Village, and Narayan-Nagini Temple in Kalpa, Kinnaur.',
+        description: 'Plan walks in Kalpa, visit village temples, explore the market and watch the light change on Kinner Kailash.',
     },
     '/credits': {
         title: 'Photography & Maps | Kalpa Tourism',
@@ -24,7 +24,7 @@ const ROUTE_META = {
     },
     '/map': {
         title: 'Explore the map | Kalpa Tourism',
-        description: 'Explore Kalpa, Roghi and Reckong Peo on a relief map of upper Kinnaur.',
+        description: 'Find landmarks and places to stay in Kalpa and Kinnaur on Google Maps and get directions.',
     },
     '/events': {
         title: 'Festivals & Cultural Calendar | Kalpa Tourism',
@@ -32,7 +32,7 @@ const ROUTE_META = {
     },
     '/stays': {
         title: 'Stays & Hospitality | Kalpa Tourism',
-        description: 'Browse hotels, homestays and a hostel in Kalpa and Reckong Peo. Open each property listing for dates and prices.',
+        description: 'Browse hotels, homestays and hostels in Kalpa, Reckong Peo and the Baspa Valley. Open each property listing for dates and prices.',
     },
     '/reviews': {
         title: 'Traveler Stories | Kalpa Tourism',

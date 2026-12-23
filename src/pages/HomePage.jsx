@@ -8,9 +8,9 @@ import ScrollReveal from '../components/ScrollReveal';
 import useContentData from '../hooks/useContentData';
 
 const chapters = [
-  ['/stays', 'Where to stay', '/asset/stays/retreat.webp'],
-  ['/planning#itinerary-builder', 'Build an itinerary', '/asset/guide/lane.webp'],
-  ['/map', 'Explore the map', '/asset/guide/roghi.webp'],
+  ['/stays', 'Where to stay', '/asset/guide/villa.webp'],
+  ['/planning#itinerary-builder', 'Build an itinerary', '/asset/guide/panorama.webp'],
+  ['/map', 'Explore the map', '/asset/guide/town.webp'],
 ];
 
 export default function HomePage() {
@@ -54,10 +54,10 @@ export default function HomePage() {
           </div>
           {error && <p role="alert">{error}</p>}
           <div className="walks-list">
-            {data.map(({ id, title, image, tag, facts }, i) => (
+            {data.filter(item => item.homeImage).map(({ id, title, homeImage, tag, facts }, i) => (
               <ScrollReveal key={id} delay={i % 2 * 90}>
                 <Link to={'/experiences/' + id}>
-                  <div><img loading="lazy" src={image} alt="" /></div>
+                  <div><img loading="lazy" src={homeImage} alt="" /></div>
                   <p>{tag} · {facts.find(f => f.label === 'Duration')?.value}</p>
                   <h3>{title} <Arrow angle={-45} size={26}/></h3>
                 </Link>

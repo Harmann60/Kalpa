@@ -15,6 +15,7 @@ For linting and a production preview, run the following commands.
 
 ```sh
 npm run lint
+node --test
 npm run build
 npm run preview
 ```
@@ -26,10 +27,10 @@ Vercel serves the SPA and the optional streaming assistant in `api/chat.js`. Con
 | Route | Content |
 | --- | --- |
 | `/` | Swipeable photography, walks, festivals, planning and current weather |
-| `/experiences` and `/experiences/:id` | Four guides from `public/data/experiences.json` |
-| `/map` | Interactive relief map with places and accommodation layers |
+| `/experiences` and `/experiences/:id` | Eight filterable guides with full-screen photographs from `public/data/experiences.json` |
+| `/map` | Google Maps with a place and accommodation selector |
 | `/events` | Seasonal calendar from `public/data/events.json` |
-| `/stays` | Seven properties, photos and individual booking links in `public/data/stays.json` |
+| `/stays` | 26 properties, photos and individual booking links in `public/data/stays.json` |
 | `/planning` | Travel options, packing lists and itinerary builder |
 | `/reviews`, `/faq`, `/contact` | Traveller stories, FAQs and an inquiry prepared for the visitor’s email app |
 | `/credits` | Sources for photography, listings and geographic data |
@@ -38,10 +39,16 @@ Each accommodation has a property-specific booking URL. The provider shows avail
 
 Photos of the valley, villages, temple details and cultural scenes are linked to their authors and individual licences on `/credits`. Keep credits and share-alike terms with any redistributed adaptations. Additional Chakka and Roghi photographs come from the original project.
 
-## Map data
+## Finding a stay
 
-Leaflet loads local files when the map opens. The map does not depend on external tile servers. Use `/map?layer=stays` for an overview or `/map?place=kalpa-retreat` to open a specific location. Stay coordinates use latitude followed by longitude. Keep coordinates null for unconfirmed locations, which use a Google Maps name search instead.
+Filter the directory by type and town or search for a name. Fourteen entries are in or around Kalpa and ten are in Reckong Peo. The hostels in Sangla and Chitkul are for a separate stop in the Baspa Valley.
 
-- [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) supply the map features under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The [source extract](https://api.openstreetmap.org/api/0.6/map.json?bbox=78.21,31.49,78.3,31.56) was filtered for woodland, buildings, roads, paths and water. Each way in `public/map/kalpa.json` contains ordered latitude and longitude pairs rounded to five decimal places. This derived database remains available at `/map/kalpa.json` under ODbL.
-- `public/map/relief.jpg` is a shaded relief derived from [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), using United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. The four zoom-11 tiles at x 1468–1469 and y 834–835 were mosaicked and cropped to longitude 78.195–78.316 and latitude 31.479–31.575, then rendered with multidirectional hillshading.
-- The Chaka Kanda marker is an area reference from [Singh et al.](https://aloki.hu/pdf/2104_33493362.pdf#page=4). Hotel coordinates come from OpenStreetMap and individual listings. The map is for orientation and does not supply trail navigation or live road conditions.
+## Photography
+
+Assign different photographs to the home feature, experience card, guide cover and illustrated sections. A guide’s full-screen viewer uses its cover and section photographs. Visitors can use arrow keys, buttons or swipes. The thumbnails in the home gallery identify the corresponding slides. Include the photographer, original file and licence on the credits page when adding new photographs.
+
+## Google Maps
+
+The map loads a Google Maps iframe on demand on the map page. It needs an internet connection. The selected location also has a direct Maps link. Use `/map?layer=stays` to choose a stay or `/map?place=kalpa-retreat` for a specific property. Coordinates use latitude followed by longitude. Omit unconfirmed coordinates to search by property name and address instead.
+
+Location references come from the property listings and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The Chaka Kanda pin is an area reference from [Singh et al.](https://aloki.hu/pdf/2104_33493362.pdf#page=4). Directions are disabled for this high meadow.

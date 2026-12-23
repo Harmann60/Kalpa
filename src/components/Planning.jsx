@@ -54,7 +54,7 @@ export default function Planning() {
     return (
         <section id="planning" className="section">
             <div className="container reveal">
-                <PageHeading image="guide/gold">Getting to Kalpa</PageHeading>
+                <PageHeading image="guide/bus">Getting to Kalpa</PageHeading>
                 <p className="subtitle">Compare travel options or <Link className="itinerary-jump" to="/planning#itinerary-builder">build your itinerary ↓</Link></p>
 
                 <div className="transport-grid">
