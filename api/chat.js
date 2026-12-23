@@ -64,7 +64,7 @@ export default async function handler(req, res) {
 
 ## Stays
 - In Kalpa, compare Grand Shamba-La, Hotel Kalpa Retreat and Hotel Rakpa Regency. Zostel Kalpa is an adults-only hostel.
-- For homestays in nearby Reckong Peo, consider Palmo, Whistling Pines or Rudra.
+- For dorm beds in Reckong Peo consider The Alpine Nest. For homestays compare Mountain Paradise in Kalpa and Palmo or Himnest in Reckong Peo. Zostel Sangla and Zostel Chitkul are in the Baspa Valley, away from Kalpa.
 - Direct guests to [Stays](/stays) for individual booking links. Never quote prices, ratings or availability.
 
 ## Travel Logistics

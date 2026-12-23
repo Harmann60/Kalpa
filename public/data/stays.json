@@ -12,22 +12,24 @@
     "coords": [
       31.53514,
       78.24943
-    ]
+    ],
+    "town": "Kalpa"
   },
   {
-    "id": "kalpa-retreat",
-    "title": "Hotel Kalpa Retreat",
-    "type": "Hotel",
-    "area": "Saryo, Kalpa",
-    "desc": "Wood-panelled rooms and large windows facing the mountains. Check the view listed for your room.",
-    "image": "/asset/stays/retreat.webp",
-    "alt": "Wood-lined double room at Hotel Kalpa Retreat",
-    "bookingUrl": "https://www.makemytrip.com/hotels/hotel_kalpa_retreat-details-kalpa.html",
+    "id": "mountain-paradise",
+    "title": "Mountain Paradise",
+    "type": "Homestay",
+    "area": "Kalpa",
+    "desc": "Stay near Vishnu Temple in a traditional room or choose an upper-floor room facing the mountains.",
+    "image": "/asset/stays/mountain-paradise.webp",
+    "alt": "Mountain Paradise Homestay with snow on the path",
+    "bookingUrl": "https://www.makemytrip.com/hotels/mountain_paradise_homestay_kalpa-details-kalpa.html",
     "provider": "MakeMyTrip",
     "coords": [
-      31.535738,
-      78.24965
-    ]
+      31.530916,
+      78.25204
+    ],
+    "town": "Kalpa"
   },
   {
     "id": "zostel-kalpa",
@@ -42,7 +44,24 @@
     "coords": [
       31.5308294,
       78.2479366
-    ]
+    ],
+    "town": "Kalpa"
+  },
+  {
+    "id": "kalpa-deshang",
+    "title": "Kalpa Deshang",
+    "type": "Hotel",
+    "area": "Kalpa",
+    "desc": "A hillside hotel in the village with deluxe and executive rooms under a green roof.",
+    "image": "/asset/stays/kalpa-deshang.webp",
+    "alt": "Kalpa Deshang overlooking a forested slope",
+    "bookingUrl": "https://www.makemytrip.com/hotels/kalpa_deshang-details-kalpa.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.530235,
+      78.25093
+    ],
+    "town": "Kalpa"
   },
   {
     "id": "palmo-homestay",
@@ -57,7 +76,88 @@
     "coords": [
       31.537823,
       78.2638
-    ]
+    ],
+    "town": "Reckong Peo"
+  },
+  {
+    "id": "kinner-kailash",
+    "title": "Hotel Kinner Kailash",
+    "type": "Hotel",
+    "area": "Saryo, Kalpa",
+    "desc": "The HPTDC hotel above Kalpa has a two-bedroom suite for families travelling together.",
+    "image": "/asset/stays/kinner-kailash.webp",
+    "alt": "Timber-framed wings of Hotel Kinner Kailash",
+    "bookingUrl": "https://www.makemytrip.com/hotels/hotel_kinner_kailash_kalpa_hptdc-details-kalpa.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.53983,
+      78.25237
+    ],
+    "town": "Kalpa"
+  },
+  {
+    "id": "alpine-nest",
+    "title": "The Alpine Nest",
+    "type": "Hostel",
+    "area": "Yuwaringi, Reckong Peo",
+    "desc": "Dorm beds for backpackers and private doubles in the same building above Reckong Peo.",
+    "image": "/asset/stays/alpine-nest.webp",
+    "alt": "The entrance gate and prayer flags at The Alpine Nest",
+    "bookingUrl": "https://www.makemytrip.com/hotels/the_alpine_nest_hotel-details-kalpa.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.537052,
+      78.2646
+    ],
+    "town": "Reckong Peo"
+  },
+  {
+    "id": "kalpa-retreat",
+    "title": "Hotel Kalpa Retreat",
+    "type": "Hotel",
+    "area": "Saryo, Kalpa",
+    "desc": "Wood-panelled rooms and large windows facing the mountains. Check the view listed for your room.",
+    "image": "/asset/stays/retreat.webp",
+    "alt": "Wood-lined double room at Hotel Kalpa Retreat",
+    "bookingUrl": "https://www.makemytrip.com/hotels/hotel_kalpa_retreat-details-kalpa.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.535738,
+      78.24965
+    ],
+    "town": "Kalpa"
+  },
+  {
+    "id": "hidden-heaven",
+    "title": "Hidden Heaven",
+    "type": "Homestay",
+    "area": "Saryo, Kalpa",
+    "desc": "A short walk in from the main road. Ask for the room with a view of Kinner Kailash.",
+    "image": "/asset/stays/hidden-heaven.webp",
+    "alt": "Sun pouring into the sitting room at Hidden Heaven",
+    "bookingUrl": "https://www.makemytrip.com/hotels/the_hidden_heaven_homestaykalpa-details-kalpa.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.530859,
+      78.252396
+    ],
+    "town": "Kalpa"
+  },
+  {
+    "id": "kinner-villa",
+    "title": "Kinner Villa",
+    "type": "Hotel",
+    "area": "Kalpa",
+    "desc": "Wide windows, wood panelling and a sitting area looking towards the valley.",
+    "image": "/asset/stays/kinner-villa.webp",
+    "alt": "Sunlight in a wood-panelled bedroom at Kinner Villa",
+    "bookingUrl": "https://www.makemytrip.com/hotels/kinner_villa-details-kalpa.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.539,
+      78.251884
+    ],
+    "town": "Kalpa"
   },
   {
     "id": "rakpa-regency",
@@ -72,7 +172,24 @@
     "coords": [
       31.5313707,
       78.2471844
-    ]
+    ],
+    "town": "Kalpa"
+  },
+  {
+    "id": "laughing-buddha",
+    "title": "Laughing Buddha",
+    "type": "Homestay",
+    "area": "Shudharang, Reckong Peo",
+    "desc": "A house with a bright shared sitting room in Dakho, near the Shudharang petrol pump.",
+    "image": "/asset/stays/laughing-buddha.webp",
+    "alt": "The sitting room at Laughing Buddha Homestay",
+    "bookingUrl": "https://www.makemytrip.com/hotels/laughing_buddha-details-kalpa.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.5287,
+      78.27371
+    ],
+    "town": "Reckong Peo"
   },
   {
     "id": "whistling-pines",
@@ -87,7 +204,72 @@
     "coords": [
       31.534082,
       78.27029
-    ]
+    ],
+    "town": "Reckong Peo"
+  },
+  {
+    "id": "white-castle",
+    "title": "The White Castle",
+    "type": "Hotel",
+    "area": "Saryo, Kalpa",
+    "desc": "Choose a standard or deluxe room in this hillside hotel in Saryo.",
+    "image": "/asset/stays/white-castle.webp",
+    "alt": "The White Castle rising above the trees",
+    "bookingUrl": "https://www.makemytrip.com/hotels/the_white_castle_kalpa-details-kalpa.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.533611,
+      78.25157
+    ],
+    "town": "Kalpa"
+  },
+  {
+    "id": "jai-maa-durga",
+    "title": "Jai Maa Durga Cottage",
+    "type": "Homestay",
+    "area": "Kalpa–Pangi Road",
+    "desc": "A cottage on the road towards Pangi, with wood-lined rooms and an executive suite.",
+    "image": "/asset/stays/jai-maa-durga.webp",
+    "alt": "Wooden ceiling and twin beds at Jai Maa Durga Cottage",
+    "bookingUrl": "https://www.makemytrip.com/hotels/jai_maa_durga_cottage_home_stay-details-kalpa.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.555056,
+      78.258934
+    ],
+    "town": "Kalpa"
+  },
+  {
+    "id": "hotel-nirvana",
+    "title": "Hotel Nirvana & Restaurant",
+    "type": "Hotel",
+    "area": "Reckong Peo",
+    "desc": "A restaurant and a choice of deluxe rooms and suites just below the regional hospital.",
+    "image": "/asset/stays/hotel-nirvana.webp",
+    "alt": "A double room with warm lighting at Hotel Nirvana",
+    "bookingUrl": "https://www.makemytrip.com/hotels/hotel_nirvana_and_restaurant-details-kalpa.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.5397,
+      78.2674
+    ],
+    "town": "Reckong Peo"
+  },
+  {
+    "id": "dhruv",
+    "title": "Dhruv Homestay",
+    "type": "Homestay",
+    "area": "Saryo, Kalpa",
+    "desc": "Double rooms with colourful walls and daylight from the windows beside the bed.",
+    "image": "/asset/stays/dhruv.webp",
+    "alt": "A green double bedroom at Dhruv Homestay",
+    "bookingUrl": "https://www.makemytrip.com/hotels/dhruv_homestay-details-kalpa.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.525946,
+      78.24957
+    ],
+    "town": "Kalpa"
   },
   {
     "id": "rudra-homestays",
@@ -99,6 +281,135 @@
     "alt": "Blue and white double room at Rudra Homestays",
     "bookingUrl": "https://yatradham.org/rudra-homestay-kalpa.html",
     "provider": "YatraDham",
-    "coords": null
+    "coords": null,
+    "town": "Reckong Peo"
+  },
+  {
+    "id": "toknya",
+    "title": "Toknya Mountain Retreat",
+    "type": "Homestay",
+    "area": "Kalpa–Pangi Road",
+    "desc": "A house set among tall trees along the road from Kalpa to Pangi.",
+    "image": "/asset/stays/toknya.webp",
+    "alt": "The upper floor of Toknya Mountain Retreat seen through trees",
+    "bookingUrl": "https://www.makemytrip.com/hotels/toknya_mountain_retreat_home_stay-details-kalpa.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.554956,
+      78.259834
+    ],
+    "town": "Kalpa"
+  },
+  {
+    "id": "view-finder",
+    "title": "View Finder",
+    "type": "Homestay",
+    "area": "Kalpa–Pangi Road",
+    "desc": "A hillside house with an open terrace on the way to Pangi.",
+    "image": "/asset/stays/view-finder.webp",
+    "alt": "View Finder Home Stay built into a snowy hillside",
+    "bookingUrl": "https://www.makemytrip.com/hotels/view_finder_home_stay-details-kalpa.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.554,
+      78.259
+    ],
+    "town": "Kalpa"
+  },
+  {
+    "id": "abhishek-charas",
+    "title": "Abhishek Charas",
+    "type": "Homestay",
+    "area": "Reckong Peo",
+    "desc": "Near the main bus stand, with standard and deluxe rooms for a night between buses.",
+    "image": "/asset/stays/abhishek-charas.webp",
+    "alt": "A wood-panelled bedroom at Abhishek Charas",
+    "bookingUrl": "https://www.makemytrip.com/hotels/abhishek_charas_homestay-details-kalpa.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.536863,
+      78.269325
+    ],
+    "town": "Reckong Peo"
+  },
+  {
+    "id": "himnest",
+    "title": "Himnest",
+    "type": "Homestay",
+    "area": "Reckong Peo",
+    "desc": "A town stay near SD Public School with simple rooms and wooden furniture.",
+    "image": "/asset/stays/himnest.webp",
+    "alt": "White bed linen and wood furniture at Himnest",
+    "bookingUrl": "https://www.makemytrip.com/hotels/himnest-details-kalpa.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.536886,
+      78.26997
+    ],
+    "town": "Reckong Peo"
+  },
+  {
+    "id": "miidway",
+    "title": "Miidway Homestay",
+    "type": "Homestay",
+    "area": "Reckong Peo",
+    "desc": "A simple room in town with wood floors and space to sit by the window.",
+    "image": "/asset/stays/miidway.webp",
+    "alt": "A bedroom and sitting area at Miidway Homestay",
+    "bookingUrl": "https://www.makemytrip.com/hotels/miidway_homestay-details-kalpa.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.53768,
+      78.26847
+    ],
+    "town": "Reckong Peo"
+  },
+  {
+    "id": "homgarang",
+    "title": "The Homgarang Abode",
+    "type": "Homestay",
+    "area": "Shudharang, Reckong Peo",
+    "desc": "A green-fronted house in Forest Colony near the forest officer’s residence.",
+    "image": "/asset/stays/homgarang.webp",
+    "alt": "Trees around the balconies of The Homgarang Abode",
+    "bookingUrl": "https://www.makemytrip.com/hotels/the_homgarang_abode-details-kalpa.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.52943,
+      78.26699
+    ],
+    "town": "Reckong Peo"
+  },
+  {
+    "id": "zostel-sangla",
+    "title": "Zostel Sangla",
+    "type": "Hostel",
+    "area": "Sangla",
+    "desc": "A Baspa Valley stop for a separate night in Sangla. Options include a women’s dorm and private rooms.",
+    "image": "/asset/stays/zostel-sangla.webp",
+    "alt": "Zostel Sangla below the peaks at dusk",
+    "bookingUrl": "https://www.makemytrip.com/hotels/zostel_sangla_kinnaur-details-sangla.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.428387,
+      78.27262
+    ],
+    "town": "Sangla"
+  },
+  {
+    "id": "zostel-chitkul",
+    "title": "Zostel Chitkul",
+    "type": "Hostel",
+    "area": "Chitkul",
+    "desc": "Further into the Baspa Valley, this stop in Chitkul offers four-bed mixed dorms and private rooms.",
+    "image": "/asset/stays/zostel-chitkul.webp",
+    "alt": "The lit courtyard of Zostel Chitkul at twilight",
+    "bookingUrl": "https://www.makemytrip.com/hotels/zostel_chitkul-details-sangla.html",
+    "provider": "MakeMyTrip",
+    "coords": [
+      31.35089,
+      78.437386
+    ],
+    "town": "Chitkul"
   }
 ]

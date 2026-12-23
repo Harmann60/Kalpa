@@ -3,7 +3,7 @@ import Arrow from './Arrow';
 import { trackEvent } from '../utils/analytics';
 
 export default function StayCard({ stay }) {
-  const { id, image, alt, type, area, title, desc, provider, bookingUrl, coords } = stay;
+  const { id, image, alt, type, area, title, desc, provider, bookingUrl } = stay;
   const booking = {
     href: bookingUrl, target: '_blank', rel: 'noopener noreferrer',
     onClick: () => trackEvent('stay_booking_started', { stayId: id }),
@@ -16,10 +16,7 @@ export default function StayCard({ stay }) {
       </a>
       <div className="lodging-area">
         <span>{type}</span>
-        {coords
-          ? <Link to={'/map?place=' + id}>{area} <Arrow size={15} angle={-45}/></Link>
-          : <a href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(title + ', ' + area)}
-            target="_blank" rel="noopener noreferrer">{area} <Arrow size={15} angle={-45}/></a>}
+        <Link to={'/map?place=' + id} aria-label={'Show ' + title + ' on Google Maps'}>{area} <Arrow size={15} angle={-45}/></Link>
       </div>
       <h2>{title}</h2>
       <p>{desc}</p>

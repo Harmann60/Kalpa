@@ -1,6 +1,8 @@
 import { useParams, Link } from 'react-router-dom';
 import { useEffect, useMemo } from 'react';
 import useContentData from '../hooks/useContentData';
+import GuidePhotos from '../components/GuidePhotos';
+import Arrow from '../components/Arrow';
 import ScrollReveal from '../components/ScrollReveal';
 
 const MONTH_STATUS = {
@@ -66,12 +68,16 @@ export default function ExperienceDetailPage() {
     <div className="page-spacer experience-detail-page">
       {/* ── 1 · Hero ─────────────────────────────────────────── */}
       <section className="experience-detail__hero">
-        <img src={experience.heroImage} alt={experience.title} className="experience-detail__image" />
+        <img src={experience.heroImage} alt={experience.heroAlt} className="experience-detail__image" />
         <div className="experience-detail__hero-overlay" />
         <div className="container experience-detail__hero-content">
           <Link to="/experiences" className="experience-detail__back">&larr; All Experiences</Link>
           <h1 className="experience-detail__title">{experience.title}</h1>
           <p className="experience-detail__subtitle">{experience.tagline}</p>
+          <div className="guide-tools">
+            <GuidePhotos experience={experience} key={experience.id}/>
+            <Link to={'/map?place=' + experience.place}>View on map <Arrow angle={-45} size={17}/></Link>
+          </div>
         </div>
       </section>
 
@@ -81,7 +87,6 @@ export default function ExperienceDetailPage() {
           <ScrollReveal>
             <div className="detail-overview__grid">
               <div className="detail-overview__intro">
-                <span className="section-eyebrow">Overview</span>
                 <h2 className="section-title">About {experience.title}</h2>
                 <p className="detail-overview__text">{experience.overview}</p>
               </div>
@@ -108,7 +113,6 @@ export default function ExperienceDetailPage() {
           <div className="container">
             <ScrollReveal>
               <div className="detail-section__head">
-                <span className="section-eyebrow">The Journey</span>
                 <h2 className="section-title">Along the way</h2>
               </div>
             </ScrollReveal>
@@ -156,19 +160,22 @@ export default function ExperienceDetailPage() {
             </ScrollReveal>
 
             <ScrollReveal>
-              <div className="month-grid">
-                {experience.months.map((m) => {
-                  const status = MONTH_STATUS[m.status] || MONTH_STATUS.possible;
-                  return (
-                    <div className={`month-card ${status.className}`} key={m.month}>
-                      <span className={status.dot} aria-hidden="true" />
-                      <h3 className="month-card__name">{m.month}</h3>
-                      <p className="month-card__note">{m.note}</p>
-                      <span className="month-card__status">{status.label}</span>
-                    </div>
-                  );
-                })}
-              </div>
+              <details className="month-details">
+                <summary>See all twelve months</summary>
+                <div className="month-grid">
+                  {experience.months.map((m) => {
+                    const status = MONTH_STATUS[m.status] || MONTH_STATUS.possible;
+                    return (
+                      <div className={`month-card ${status.className}`} key={m.month}>
+                        <span className={status.dot} aria-hidden="true" />
+                        <h3 className="month-card__name">{m.month}</h3>
+                        <p className="month-card__note">{m.note}</p>
+                        <span className="month-card__status">{status.label}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </details>
             </ScrollReveal>
           </div>
         </section>
@@ -181,7 +188,7 @@ export default function ExperienceDetailPage() {
             <ScrollReveal>
               <div className="detail-section__head">
                 <span className="section-eyebrow">What to See</span>
-                <h2 className="section-title">The sights that make it unforgettable</h2>
+                <h2 className="section-title">What to look for</h2>
               </div>
               <div className="see-grid">
                 {experience.see.map((item) => (
@@ -251,20 +258,12 @@ export default function ExperienceDetailPage() {
             <ScrollReveal>
               <div className="detail-section__head">
                 <span className="section-eyebrow">Keep Exploring</span>
-                <h2 className="section-title">Explore More Around Kalpa</h2>
+                <h2 className="section-title">More from the valley</h2>
               </div>
-              <div className="nearby-grid">
-                {nearby.map((e) => (
-                  <Link to={`/experiences/${e.id}`} className="nearby-card" key={e.id}>
-                    <div className="nearby-card__media">
-                      <img src={e.image} alt={e.title} loading="lazy" />
-                    </div>
-                    <div className="nearby-card__body">
-                      <span className="card-tag">{e.tag}</span>
-                      <h3>{e.title}</h3>
-                      <p>{e.desc}</p>
-                      <span className="nearby-card__cta">Explore &rarr;</span>
-                    </div>
+              <div className="related-guides">
+                {nearby.map(e => (
+                  <Link to={'/experiences/' + e.id} key={e.id}>
+                    <span>{e.title}</span><Arrow angle={-45}/>
                   </Link>
                 ))}
               </div>
@@ -279,11 +278,11 @@ export default function ExperienceDetailPage() {
           <ScrollReveal>
             <div className="detail-cta__panel">
               <span className="section-eyebrow" style={{ color: 'rgba(255,255,255,0.75)' }}>Kalpa, Kinnaur</span>
-              <h2 className="section-title">Ready to explore {experience.title}?</h2>
-              <p>{experience.ctaText || 'Plan your visit, pack your bag, and let the mountains do the rest.'}</p>
+              <h2 className="section-title">Plan a day in Kalpa</h2>
+              <p>Choose your route and find a place to stay.</p>
               <div className="detail-cta__actions">
                 <Link to="/planning" className="btn-primary">Plan Your Visit</Link>
-                <Link to="/experiences" className="btn-outline btn-outline--light">Explore More Experiences</Link>
+                <Link to="/stays" className="btn-outline btn-outline--light">Find a stay</Link>
               </div>
             </div>
           </ScrollReveal>

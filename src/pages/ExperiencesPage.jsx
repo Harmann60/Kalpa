@@ -1,11 +1,8 @@
+import { Navigate, useLocation } from 'react-router-dom';
 import Experiences from '../components/Experiences';
-import KalpaMapExplorer from '../components/KalpaMapExplorer';
 
 export default function ExperiencesPage() {
-    return (
-        <div className="page-spacer">
-            <Experiences />
-            <KalpaMapExplorer />
-        </div>
-    );
+  const { hash } = useLocation();
+  if (hash === '#ridge-map') return <Navigate to="/map" replace/>;
+  return <div className="page-spacer"><Experiences /></div>;
 }

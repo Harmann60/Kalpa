@@ -8,7 +8,7 @@ export default function Testimonials() {
   return (
     <section id="testimonials" className="section">
       <div className="container reveal">
-        <PageHeading image="guide/temples">Traveler stories</PageHeading>
+        <PageHeading image="guide/tower">Traveler stories</PageHeading>
 
         {isLoading ? <p className="form-feedback">Loading testimonials...</p> : null}
         {error ? <p className="form-feedback form-feedback-error">{error}</p> : null}

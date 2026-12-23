@@ -21,7 +21,7 @@ export default function FAQs() {
   return (
     <section id="faq" className="section" style={{ backgroundColor: 'var(--bg-surface)' }}>
       <div className="container reveal">
-        <PageHeading image="flags">Travel questions</PageHeading>
+        <PageHeading image="guide/mist">Travel questions</PageHeading>
 
 
         {categories.length > 1 ? (

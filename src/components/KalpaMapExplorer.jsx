@@ -1,85 +1,79 @@
-import { lazy, Suspense, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Arrow from './Arrow';
 import useContentData from '../hooks/useContentData';
 
-const ReliefMap = lazy(() => import('./ReliefMap'));
-
-// OSM nodes 299636580, 4780407005, 5934723105 and 299636581.
-// Chaka Kanda is an area reference, not a summit or a marked trailhead.
 const places = [
-  { id: 'kalpa', title: 'Kalpa', coords: [31.533164, 78.249833], image: '/asset/kalpa.webp',
-    desc: 'The village centre, a short walk from the bus stand and the wooden temples of Chini.', to: '/experiences' },
-  { id: 'temple', title: 'Narayan Nagini Temple', coords: [31.531118, 78.251871], image: '/asset/guide/narayan.webp',
-    desc: 'Look for the stacked roofs and the carved wooden entrance in the old village.', to: '/experiences/narayan-nagini-temple' },
-  { id: 'roghi', title: 'Roghi', coords: [31.513064, 78.229979], image: '/asset/guide/temples.webp',
-    desc: 'The road southwest from Kalpa leads to hillside orchards and the temple courtyards of Roghi.', to: '/experiences/roghi-village' },
-  { id: 'chaka', title: 'Chaka Kanda', coords: [31.54211, 78.23297], image: '/asset/chakka-trek.webp',
-    desc: 'Meadow country above Kalpa. This pin identifies the area. Check the trail with a local guide.', to: '/experiences/chakka-meadows' },
+  { id: 'kalpa', title: 'Kalpa village', coords: [31.533164, 78.249833], zoom: 15,
+    desc: 'Start in the old village of Chini, close to the temple courtyard and the lanes up to the orchards.', to: '/experiences' },
+  { id: 'temple', title: 'Narayan Nagini Temple', coords: [31.531118, 78.251871],
+    desc: 'Look for the stacked roofs and carved doorway in the old village.', to: '/experiences/narayan-nagini-temple' },
+  { id: 'gompa', title: 'Hu-Bu-Lan-Kar Gompa', query: 'Kalpa Monastery, Kalpa, Kinnaur, Himachal Pradesh',
+    desc: 'Follow the prayer flags to the white stupa in the village.', to: '/experiences/kalpa-monastery' },
+  { id: 'roghi', title: 'Roghi village', coords: [31.513064, 78.229979],
+    desc: 'Follow the road southwest from Kalpa towards the orchards and temple courtyards of Roghi.', to: '/experiences/roghi-village' },
+  { id: 'cliff', title: 'Roghi Cliff', query: 'Suicide Point, Kalpa, Roghi Road, Kinnaur, Himachal Pradesh',
+    desc: 'The roadside viewpoint between Kalpa and Roghi. Stay well back from the edge.', to: '/experiences/roghi-cliff' },
+  { id: 'chaka', title: 'Chaka Kanda meadows', coords: [31.54211, 78.23297], zoom: 14,
+    desc: 'This pin marks the meadow area. Confirm the starting point and walking route with a local guide.', to: '/experiences/chakka-meadows' },
   { id: 'peo', title: 'Reckong Peo', coords: [31.542142, 78.270822],
-    desc: 'The main transport hub below Kalpa, with local buses, taxis and the district offices.', to: '/planning' },
+    desc: 'The district town below Kalpa, with the main market, bus connections and taxis.', to: '/experiences/reckong-peo-market' },
 ];
 
-export default function KalpaMapExplorer({ standalone = false }) {
-  const frame = useRef(null);
-  const [params] = useSearchParams();
-  const [view, setView] = useState({ id: params.get('place'), layer: params.get('layer') });
-  const { data, error } = useContentData('/data/stays.json');
-  const stays = useMemo(() => data.filter(stay => stay.coords), [data]);
-  const showingStays = (stays.length > 0 && view.layer === 'stays') || stays.some(item => item.id === view.id);
-  const items = showingStays ? stays : places;
-  const active = items.find(item => item.id === view.id) || items[0];
-  const Heading = standalone ? 'h1' : 'h2';
-  const mapLabel = showingStays ? 'Stays' : 'Places';
-
-  function selectFromList(id) {
-    setView({ id });
-    if (window.matchMedia('(max-width: 1000px)').matches) {
-      frame.current.scrollIntoView({ block: 'start', behavior: 'instant' });
-    }
-  }
+export default function KalpaMapExplorer() {
+  const [params, setParams] = useSearchParams();
+  const { data: stays, isLoading, error } = useContentData('/data/stays.json');
+  const id = params.get('place');
+  const showingStays = params.get('layer') === 'stays' || stays.some(stay => stay.id === id);
+  const choices = showingStays ? stays : places;
+  const active = choices.find(item => item.id === id) || choices[0];
+  const select = place => setParams({ place }, { replace: true });
+  const query = active && encodeURIComponent(active.query || active.coords?.join(',') ||
+    [active.title, active.area, 'Kinnaur', 'Himachal Pradesh'].join(', '));
 
   return (
-    <section className="atlas section" id="ridge-map">
+    <section className="map-page section" id="ridge-map">
       <div className="container">
-        <div className="atlas-heading">
-          <Heading>Explore the valley</Heading>
-          <div className="switches" role="group" aria-label="Map layers">
-            <button aria-pressed={!showingStays} onClick={() => setView({ layer: 'places' })}>Places</button>
-            <button aria-pressed={showingStays} disabled={!stays.length} onClick={() => setView({ layer: 'stays' })}>Stays</button>
-          </div>
-        </div>
-        {error && <p role="alert">Stay locations could not load. Try refreshing the page.</p>}
-        <div className="atlas-grid">
-          <div className="atlas-frame" ref={frame}>
-            <Suspense fallback={<p role="status">Drawing map…</p>}>
-              <ReliefMap items={items} active={active} onChange={setView} view={view} />
-            </Suspense>
-          </div>
-          <div className="atlas-info">
-            <div className="atlas-index" role="group" aria-label={mapLabel}>
-              {items.map(({ id, title }, i) => (
-                <button key={id} aria-pressed={active.id === id} onClick={() => selectFromList(id)}>
-                  <span>0{i + 1}</span>{title}<Arrow angle={-45} size={16}/>
-                </button>
-              ))}
+        <h1>Kalpa on the map</h1>
+        <div className="map-layout">
+          <div className="map-choose">
+            <div className="switches" role="group" aria-label="Location type">
+              <button aria-pressed={!showingStays} onClick={() => select('kalpa')}>Places</button>
+              <button aria-pressed={showingStays} disabled={!stays.length} onClick={() => setParams({ layer: 'stays' }, { replace: true })}>Stays</button>
             </div>
-            <div className="atlas-focus" aria-live="polite">
-              {active.image && <img src={active.image} alt="" loading="lazy"/>}
-              <h3>{active.title}</h3>
-              <p>{active.desc}</p>
-              <div>
-                {active.to
-                  ? <Link to={active.to}>{active.id === 'peo' ? 'Travel options' : 'Read guide'} <Arrow size={16}/></Link>
-                  : <a href={active.bookingUrl} target="_blank" rel="noopener noreferrer">Check dates <Arrow angle={-45} size={16}/></a>}
-                <a href={'https://www.google.com/maps/search/?api=1&query=' + active.coords.join(',')}
-                  target="_blank" rel="noopener noreferrer">Google Maps <Arrow angle={-45} size={16}/></a>
+            {error && <p role="alert">The stay list couldn’t load. Try refreshing the page.</p>}
+            {isLoading && <p role="status">Loading locations…</p>}
+            {active && <select value={active.id} aria-label="Choose a location" onChange={e => select(e.target.value)}>
+              {choices.map(item => <option key={item.id} value={item.id}>
+                {item.title}{item.town ? ' · ' + item.town : ''}
+              </option>)}
+            </select>}
+          </div>
+          {active && !isLoading && (
+            <>
+              <div className="map-canvas" data-lenis-prevent="">
+                <iframe key={active.id} title={'Google Maps — ' + active.title}
+                  src={'https://www.google.com/maps?q=' + query + '&hl=en&z=' + (active.zoom || 16) + '&output=embed'}
+                  referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
               </div>
-            </div>
-          </div>
+              <div className="map-summary" aria-live="polite">
+                <h2>{active.title}</h2>
+                {active.area && <p className="map-address">{active.area}</p>}
+                <p>{active.desc}</p>
+                <div className="map-actions">
+                  {active.id !== 'chaka' &&
+                    <a className="btn-primary" target="_blank" rel="noopener noreferrer"
+                      href={'https://www.google.com/maps/dir/?api=1&destination=' + query}>Get directions <Arrow angle={-45} size={17}/></a>}
+                  <a className="underlink" target="_blank" rel="noopener noreferrer"
+                    href={'https://www.google.com/maps/search/?api=1&query=' + query}>Open Google Maps <Arrow angle={-45} size={16}/></a>
+                  {active.to
+                    ? <Link className="underlink" to={active.to}>Explore the guide <Arrow size={16}/></Link>
+                    : <a className="underlink" href={active.bookingUrl} target="_blank" rel="noopener noreferrer">
+                      Book on {active.provider} <Arrow angle={-45} size={16}/></a>}
+                </div>
+              </div>
+            </>
+          )}
         </div>
-        <p className="map-note">For orientation only. {showingStays && 'Only stays with known coordinates are pinned. '}
-          <Link to="/credits#cartography">Map sources</Link></p>
       </div>
     </section>
   );
