@@ -70,9 +70,6 @@ export default function ExperienceDetailPage() {
         <div className="experience-detail__hero-overlay" />
         <div className="container experience-detail__hero-content">
           <Link to="/experiences" className="experience-detail__back">&larr; All Experiences</Link>
-          <span className="card-tag" style={{ background: 'rgba(17, 24, 39, 0.72)', color: '#FDE68A', border: '1px solid rgba(253, 230, 138, 0.35)' }}>
-            {experience.tag}
-          </span>
           <h1 className="experience-detail__title">{experience.title}</h1>
           <p className="experience-detail__subtitle">{experience.tagline}</p>
         </div>
@@ -85,14 +82,14 @@ export default function ExperienceDetailPage() {
             <div className="detail-overview__grid">
               <div className="detail-overview__intro">
                 <span className="section-eyebrow">Overview</span>
-                <h2 className="section-title">Welcome to {experience.title}</h2>
+                <h2 className="section-title">About {experience.title}</h2>
                 <p className="detail-overview__text">{experience.overview}</p>
               </div>
 
               <div className="detail-facts">
                 {experience.facts.map((fact) => (
                   <div className="fact-card" key={fact.label}>
-                    <span className="fact-card__icon" aria-hidden="true">{fact.icon}</span>
+
                     <div className="fact-card__body">
                       <span className="fact-card__label">{fact.label}</span>
                       <span className="fact-card__value">{fact.value}</span>
@@ -112,16 +109,18 @@ export default function ExperienceDetailPage() {
             <ScrollReveal>
               <div className="detail-section__head">
                 <span className="section-eyebrow">The Journey</span>
-                <h2 className="section-title">Step by step, moment by moment</h2>
+                <h2 className="section-title">Along the way</h2>
               </div>
             </ScrollReveal>
 
             {experience.sections.map((section, i) => (
               <ScrollReveal key={section.heading}>
-                <article className={`journey-row ${i % 2 === 1 ? 'journey-row--flip' : ''}`}>
-                  <div className="journey-row__media">
-                    <img src={section.image} alt={section.heading} loading="lazy" />
-                  </div>
+                <article className={section.image ? 'journey-row' + (i % 2 ? ' journey-row--flip' : '') : 'journey-text'}>
+                  {section.image && (
+                    <div className="journey-row__media">
+                      <img src={section.image} alt={section.photoAlt} loading="lazy" />
+                    </div>
+                  )}
                   <div className="journey-row__body">
                     <span className="journey-row__step">Step {String(i + 1).padStart(2, '0')}</span>
                     <h3>{section.heading}</h3>
@@ -187,7 +186,7 @@ export default function ExperienceDetailPage() {
               <div className="see-grid">
                 {experience.see.map((item) => (
                   <div className="see-card" key={item.title}>
-                    <span className="see-card__icon" aria-hidden="true">{item.icon}</span>
+
                     <h3>{item.title}</h3>
                     <p>{item.desc}</p>
                   </div>
@@ -279,7 +278,7 @@ export default function ExperienceDetailPage() {
         <div className="container">
           <ScrollReveal>
             <div className="detail-cta__panel">
-              <span className="section-eyebrow" style={{ color: 'rgba(255,255,255,0.75)' }}>Your Journey Awaits</span>
+              <span className="section-eyebrow" style={{ color: 'rgba(255,255,255,0.75)' }}>Kalpa, Kinnaur</span>
               <h2 className="section-title">Ready to explore {experience.title}?</h2>
               <p>{experience.ctaText || 'Plan your visit, pack your bag, and let the mountains do the rest.'}</p>
               <div className="detail-cta__actions">

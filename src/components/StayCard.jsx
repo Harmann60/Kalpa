@@ -1,48 +1,32 @@
-import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import Arrow from './Arrow';
+import { trackEvent } from '../utils/analytics';
 
-const landscapes = ['kalpa.webp', 'aboutkalpa.png', 'flags.webp', 'dusk.webp', 'naryanitmeple.webp', 'kalpabg.jpg'];
+export default function StayCard({ stay }) {
+  const { id, image, alt, type, area, title, desc, provider, bookingUrl, coords } = stay;
+  const booking = {
+    href: bookingUrl, target: '_blank', rel: 'noopener noreferrer',
+    onClick: () => trackEvent('stay_booking_started', { stayId: id }),
+  };
 
-export default function StayCard({
-    image,
-    index,
-    type,
-    badgeClass,
-    title,
-    desc,
-    priceFrom,
-    rating,
-    isSelected,
-    onViewDetails,
-}) {
-    const [imgFailed, setImgFailed] = useState(false);
-
-    return (
-        <div className={`stay-card ${isSelected ? 'stay-card--selected' : ''}`}>
-            <div className="stay-img-wrap">
-                <img
-                    src={imgFailed ? '/asset/' + landscapes[index % landscapes.length] : image}
-                    alt=""
-                    className="stay-img"
-                    loading="lazy"
-                    onError={() => setImgFailed(true)}
-                />
-                <span className={`stay-badge ${badgeClass}`}>{type}</span>
-                {rating ? <span className="stay-rating-pill">★ {rating}</span> : null}
-            </div>
-            <div className="stay-content">
-                <div className="stay-meta-top">
-                    {priceFrom ? (
-                        <span className="stay-price">
-                            ₹{priceFrom.toLocaleString('en-IN')} <small>/ night</small>
-                        </span>
-                    ) : null}
-                </div>
-                <h3 className="stay-title">{title}</h3>
-                <p className="stay-desc">{desc}</p>
-                <button type="button" className="btn-primary stay-cta" onClick={onViewDetails}>
-                    {isSelected ? 'Viewing Details' : 'View Details'}
-                </button>
-            </div>
-        </div>
-    );
+  return (
+    <article className="lodging-item">
+      <a {...booking} className="lodging-photo" aria-label={'View ' + title + ' on ' + provider}>
+        <img src={image} alt={alt} loading="lazy"/>
+      </a>
+      <div className="lodging-area">
+        <span>{type}</span>
+        {coords
+          ? <Link to={'/map?place=' + id}>{area} <Arrow size={15} angle={-45}/></Link>
+          : <a href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(title + ', ' + area)}
+            target="_blank" rel="noopener noreferrer">{area} <Arrow size={15} angle={-45}/></a>}
+      </div>
+      <h2>{title}</h2>
+      <p>{desc}</p>
+      <div className="lodging-links">
+        <a {...booking} className="underlink" aria-label={'Book ' + title + ' on ' + provider}>Book on {provider} <Arrow size={19} angle={-45}/></a>
+        <Link to={'/contact?stay=' + id}>Inquire</Link>
+      </div>
+    </article>
+  );
 }

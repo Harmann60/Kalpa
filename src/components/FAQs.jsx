@@ -1,3 +1,4 @@
+import PageHeading from './PageHeading';
 import { useMemo, useState } from 'react';
 import Accordion from './Accordion';
 import useContentData from '../hooks/useContentData';
@@ -20,7 +21,7 @@ export default function FAQs() {
   return (
     <section id="faq" className="section" style={{ backgroundColor: 'var(--bg-surface)' }}>
       <div className="container reveal">
-        <h2 className="text-gradient">Travel questions</h2>
+        <PageHeading image="flags">Travel questions</PageHeading>
 
 
         {categories.length > 1 ? (

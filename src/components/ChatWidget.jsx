@@ -30,7 +30,7 @@ const LOCAL_GUIDE_TOPICS = [
   {
     keywords: ['stay', 'hotel', 'homestay', 'hostel', 'zostel', 'budget', 'price', 'room', 'book'],
     reply:
-      'Curated stays in Kalpa (per night):\n- **Budget**: Zostel Kalpa (₹999+), Palmo Homestay (₹1,800+), Rudra Homestays (₹2,200+), Whistling Pines Homestay (₹2,400+).\n- **Comfort & Views**: Hotel Rakpa Regency (₹5,600+), Kalpa Retreat (₹6,200+).\nFilter & compare on [Stays](/stays).',
+      'For shared dorms, look at Zostel Kalpa. For a homestay near Reckong Peo, try Palmo, Rudra or Whistling Pines. See [all stays](/stays) for property photos and booking links. Choose your dates there for current rates.',
   },
   {
     keywords: ['reach', 'route', 'bus', 'train', 'flight', 'hrtc', 'shimla', 'permit', 'ilp', 'weather', 'pack', 'get to'],
@@ -152,8 +152,7 @@ function FormattedMessage({ text, onNavigate }) {
   return <>{blocks}</>;
 }
 
-export default function ChatWidget() {
-  const [isOpen, setIsOpen] = useState(false);
+export default function ChatWidget({ isOpen, setIsOpen }) {
   const [messages, setMessages] = useState([WELCOME_MESSAGE]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -187,7 +186,8 @@ export default function ChatWidget() {
     function handleEscape(e) {
       if (e.key === 'Escape') {
         setIsOpen(false);
-        bubbleRef.current?.focus();
+        const trigger = bubbleRef.current?.offsetWidth ? bubbleRef.current : document.querySelector('.menu-toggle');
+        trigger?.focus();
       }
     }
 
@@ -197,7 +197,7 @@ export default function ChatWidget() {
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('keydown', handleEscape);
     };
-  }, [isOpen]);
+  }, [isOpen, setIsOpen]);
 
   async function sendMessage(text) {
     const userMessage = { role: 'user', content: text };

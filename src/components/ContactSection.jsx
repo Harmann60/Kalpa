@@ -1,3 +1,4 @@
+import PageHeading from './PageHeading';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import useContentData from '../hooks/useContentData';
@@ -92,7 +93,7 @@ export default function ContactSection() {
   return (
     <section id="contact" className="section">
       <div className="container reveal">
-        <h2>Contact the travel desk</h2>
+        <PageHeading image="kalpa">Contact the travel desk</PageHeading>
         <p className="subtitle">Prepare an inquiry here, then send it from your email app.</p>
         {isLoading ? <p className="form-feedback">Loading contact details...</p> : null}
         {error ? <p className="form-feedback form-feedback-error">{error}</p> : null}
@@ -100,7 +101,7 @@ export default function ContactSection() {
         <div className="transport-grid" style={{ marginTop: '2rem' }}>
           <div className="logistics-panel">
             <div className="logistics-item">
-              <h3 className="logistics-title">Verified Contacts</h3>
+              <h3 className="logistics-title">Travel desk</h3>
               <p className="logistics-desc"><strong>Phone:</strong> {contacts.phone}</p>
               <p className="logistics-desc"><strong>Email:</strong> {contacts.email}</p>
               <p className="logistics-desc"><strong>Address:</strong> {contacts.address}</p>
@@ -112,7 +113,7 @@ export default function ContactSection() {
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('contact_map_opened')}
               >
-                Open Office on Map
+                Find Kalpa on Google Maps
               </a>
             </div>
           </div>

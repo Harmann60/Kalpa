@@ -33,7 +33,7 @@ export default function QuickInfoBar() {
     const seasonText = getCurrentKalpaSeason(new Date().getMonth());
 
     useEffect(() => {
-        fetch('https://api.open-meteo.com/v1/forecast?latitude=31.53&longitude=78.38&current=temperature_2m,weather_code&timezone=Asia/Kolkata')
+        fetch('https://api.open-meteo.com/v1/forecast?latitude=31.53316&longitude=78.24983&current=temperature_2m,weather_code&timezone=Asia/Kolkata')
             .then((r) => {
                 if (!r.ok) throw new Error(r.status);
                 return r.json();

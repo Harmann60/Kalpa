@@ -1,4 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import CreditsPage from './pages/CreditsPage';
+import MapPage from './pages/MapPage';
 import Layout from './components/Layout';
 import HomePage from './pages/HomePage';
 import ExperiencesPage from './pages/ExperiencesPage';
@@ -18,6 +20,8 @@ function App() {
                 <Route element={<Layout />}>
                     <Route path="/" element={<HomePage />} />
                     <Route path="/experiences" element={<ExperiencesPage />} />
+                    <Route path="/credits" element={<CreditsPage />} />
+                    <Route path="/map" element={<MapPage />} />
                     <Route path="/events" element={<EventsPage />} />
                     <Route path="/stays" element={<StaysPage />} />
                     <Route path="/reviews" element={<ReviewsPage />} />

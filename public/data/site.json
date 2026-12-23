@@ -67,13 +67,13 @@
       "id": 1,
       "category": "Bookings",
       "question": "Can I directly book stays from this website?",
-      "answer": "You can compare prices, ratings, and availability, open verified partner booking pages, or send a pre-filled inquiry to our travel desk with your preferred stay."
+      "answer": "Choose a property on the Stays page to open its listing. Enter your dates and complete your reservation with the booking provider. You can also prepare a stay inquiry on the contact page."
     },
     {
       "id": 2,
       "category": "Bookings",
       "question": "What is your cancellation and refund policy?",
-      "answer": "Cancellation and refund policies are set by each stay provider (Booking.com, Airbnb, Zostel, or individual homestays). Always review the provider's terms before confirming payment."
+      "answer": "Cancellation and refund policies are set by each property and booking provider. Always review the provider's terms before confirming payment."
     },
     {
       "id": 3,

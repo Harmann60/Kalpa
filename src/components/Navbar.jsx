@@ -4,10 +4,10 @@ import Arrow from './Arrow';
 
 const routes = [
   ['/', 'Discover'], ['/experiences', 'Experiences'], ['/stays', 'Stays'],
-  ['/events', 'Festivals'], ['/contact', 'Contact'], ['/reviews', 'Traveler stories'], ['/faq', 'FAQs'],
+  ['/events', 'Festivals'], ['/map', 'Map'], ['/contact', 'Contact'], ['/reviews', 'Traveler stories'], ['/faq', 'FAQs'],
 ];
 
-export default function Navbar() {
+export default function Navbar({ openChat }) {
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -45,6 +45,7 @@ export default function Navbar() {
         {routes.map(([to, name]) => (
           <NavLink key={to} to={to} onClick={close}>{name}</NavLink>
         ))}
+        <button className="menu-chat" onClick={() => { close(); openChat(); }}>Ask KalpaGuide</button>
       </div>
       <Link className="plan-link" to="/planning" onClick={close}>Plan your trip <Arrow angle={-45} size={18}/></Link>
     </nav>

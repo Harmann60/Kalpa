@@ -78,7 +78,7 @@ button {
   font-family: inherit;
 }
 
-img, video {
+img {
   max-width: 100%;
   display: block;
 }
@@ -434,65 +434,6 @@ h3 {
   color: var(--text-primary);
 }
 
-/* --- Accommodations / Stays --- */
-.stays-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  margin-top: 3rem;
-}
-
-.stay-card {
-  background: var(--bg-surface-hover);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--border-radius);
-  overflow: hidden;
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
-}
-
-.stay-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-  border-color: rgba(35, 83, 71, 0.3);
-}
-
-.stay-img-wrap {
-  position: relative;
-  height: 220px;
-  overflow: hidden;
-  background: var(--bg-surface-hover);
-}
-
-.stay-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s ease;
-}
-
-.stay-card:hover .stay-img {
-  transform: scale(1.05);
-}
-
-.stay-badge {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  padding: 0.4rem 1rem;
-  border-radius: 50px;
-  font-size: 0.75rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #fff;
-  z-index: 10;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-  background: var(--accent-secondary);
-}
-
-.stay-content {
-  padding: 1.5rem;
-}
 
 .stay-cta {
   margin-top: 1rem;
@@ -597,58 +538,12 @@ h3 {
   background: var(--border-subtle);
 }
 
-/* --- Event Cards --- */
-.events-grid {
+/* --- Traveller stories --- */
+.stories-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
   gap: 2.5rem;
   margin-top: 3rem;
-}
-
-.event-card {
-  position: relative;
-  border-radius: var(--border-radius);
-  overflow: hidden;
-  background: var(--bg-surface-hover);
-  border: 1px solid var(--border-subtle);
-  transition: transform 0.4s ease;
-}
-
-.event-card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(35, 83, 71, 0.4);
-}
-
-.event-date-badge {
-  position: absolute;
-  top: 1.5rem;
-  left: 1.5rem;
-  background: var(--accent-secondary);
-  color: #fff;
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  text-align: center;
-  font-weight: 800;
-  line-height: 1.1;
-  box-shadow: 0 5px 15px rgba(35, 83, 71, 0.4);
-  z-index: 10;
-}
-
-.event-date-badge span {
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-}
-
-.event-content {
-  padding: 1.5rem;
-}
-
-.event-title {
-  font-size: 1.4rem;
-  margin-bottom: 0.5rem;
-  color: var(--text-primary);
 }
 
 /* --- Accordions --- */
@@ -725,116 +620,6 @@ h3 {
   padding: 0.85rem 1rem;
   margin-bottom: 1.25rem;
   line-height: 1.55;
-}
-
-/* --- Horizontal Slider (Accommodations) --- */
-.stays-header-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-}
-
-.slider-controls {
-  display: flex;
-  gap: 0.6rem;
-}
-
-.slider-arrow-btn {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-base);
-  color: var(--text-primary);
-  font-size: 1.1rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
-}
-
-.slider-arrow-btn:hover {
-  border-color: var(--accent-primary);
-  background: rgba(184, 128, 31, 0.08);
-  transform: translateY(-1px);
-}
-.horizontal-slider {
-  display: flex;
-  gap: 2rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 5%;
-  padding: 1rem 0 2rem 0;
-  margin: 0 -5%;
-  padding-left: 5%;
-  padding-right: 5%;
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none;  /* IE and Edge */
-}
-
-.horizontal-slider::-webkit-scrollbar {
-  display: none;
-}
-
-.horizontal-slider .stay-card {
-  min-width: 300px;
-  max-width: 360px;
-  scroll-snap-align: start;
-  flex-shrink: 0;
-}
-
-.filter-row {
-  margin-top: 1.5rem;
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.filter-row label {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-}
-
-.filter-row select {
-  background: var(--bg-surface-hover);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-primary);
-  border-radius: 8px;
-  padding: 0.5rem 0.75rem;
-}
-
-.stay-details {
-  margin-top: 2rem;
-}
-
-.stay-details__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.5rem;
-}
-
-.stay-details__close {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
-  font-size: 1.25rem;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.stay-details__close:hover {
-  background: var(--bg-surface-hover);
-  color: var(--text-primary);
 }
 
 .stay-actions {
@@ -2246,71 +2031,9 @@ select:focus-visible {
   gap: 0.65rem;
 }
 
-.stay-card--selected {
-  border-color: var(--accent-primary);
-  box-shadow: 0 12px 32px rgba(184, 128, 31, 0.18);
-}
-
-.stay-rating-pill {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  background: rgba(17, 24, 39, 0.78);
-  backdrop-filter: blur(6px);
-  color: #FDE68A;
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 0.3rem 0.65rem;
-  border-radius: 999px;
-}
-
-.stay-meta-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  margin-bottom: 0.5rem;
-}
-
-.stay-price {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--text-primary);
-}
-
-.stay-price small {
-  font-weight: 500;
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-}
-
-.stay-availability {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #15803D;
-  background: rgba(21, 128, 61, 0.08);
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-}
-
 /* ── Event & Testimonial Upgrades ────────────────────────────── */
-.event-meta-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  margin-bottom: 0.55rem;
-}
-
-.event-location {
-  font-size: 0.78rem;
-  color: var(--text-secondary);
-  font-weight: 500;
-}
-
 .testimonial-content {
+  padding: 20px 0;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -2349,171 +2072,6 @@ select:focus-visible {
 .testimonial-author span {
   font-size: 0.78rem;
   color: var(--text-secondary);
-}
-
-/* ── Kalpa Ridge Interactive Map Explorer ────────────────────── */
-.ridge-map-grid {
-  display: grid;
-  grid-template-columns: 1.35fr 0.95fr;
-  gap: 2rem;
-  margin-top: 2.5rem;
-  align-items: stretch;
-}
-
-.ridge-map-canvas {
-  position: relative;
-  border-radius: var(--border-radius);
-  border: 1px solid var(--border-subtle);
-  overflow: hidden;
-  background: #F8FAFC;
-  min-height: 380px;
-  box-shadow: 0 12px 32px rgba(17, 24, 39, 0.06);
-}
-
-.ridge-map-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.ridge-pin {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.35rem 0.65rem 0.35rem 0.45rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid var(--border-subtle);
-  box-shadow: 0 6px 18px rgba(17, 24, 39, 0.12);
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-  z-index: 2;
-}
-
-.ridge-pin:hover {
-  transform: translate(-50%, -54%) scale(1.03);
-  border-color: var(--accent-primary);
-}
-
-.ridge-pin.active {
-  background: #142f2b;
-  border-color: #142f2b;
-  color: #faf8f2;
-  z-index: 4;
-}
-
-.ridge-pin-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent-primary);
-  flex-shrink: 0;
-}
-
-.ridge-pin.active .ridge-pin-dot {
-  background: #FDE68A;
-  box-shadow: 0 0 0 4px rgba(253, 230, 138, 0.25);
-}
-
-.ridge-pin-label {
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1.15;
-  white-space: nowrap;
-}
-
-.ridge-pin-label small {
-  font-size: 0.65rem;
-  font-weight: 500;
-  opacity: 0.75;
-}
-
-.ridge-map-detail {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-
-.ridge-detail-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.ridge-elevation-pill {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--accent-primary);
-  background: rgba(184, 128, 31, 0.1);
-  padding: 0.25rem 0.7rem;
-  border-radius: 999px;
-}
-
-.ridge-detail-summary {
-  color: var(--text-secondary);
-  line-height: 1.6;
-  font-size: 0.95rem;
-}
-
-.ridge-meta-list {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  padding: 0.85rem 1rem;
-  background: var(--bg-surface-hover);
-  border-radius: 10px;
-  border: 1px solid var(--border-subtle);
-}
-
-.ridge-meta-list dt {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--text-secondary);
-  font-weight: 600;
-}
-
-.ridge-meta-list dd {
-  margin: 0.2rem 0 0;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.ridge-quick-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-top: auto;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.ridge-quick-chip {
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 0.35rem 0.7rem;
-  border-radius: 999px;
-  background: var(--bg-surface-hover);
-  color: var(--text-secondary);
-  border: 1px solid transparent;
-  transition: all 0.2s ease;
-}
-
-.ridge-quick-chip:hover {
-  color: var(--text-primary);
-  border-color: var(--border-subtle);
-}
-
-.ridge-quick-chip.active {
-  background: rgba(184, 128, 31, 0.12);
-  color: var(--accent-primary);
-  border-color: rgba(184, 128, 31, 0.3);
 }
 
 /* ── Interactive Itinerary Builder ───────────────────────────── */
@@ -2743,7 +2301,6 @@ select:focus-visible {
 }
 
 @media (max-width: 992px) {
-  .ridge-map-grid,
   .itinerary-controls,
   .itinerary-layout {
     grid-template-columns: 1fr;
@@ -2755,18 +2312,6 @@ select:focus-visible {
 }
 
 @media (max-width: 600px) {
-  .ridge-map-canvas {
-    min-height: 290px;
-  }
-
-  .ridge-pin-label {
-    display: none;
-  }
-
-  .ridge-pin.active .ridge-pin-label {
-    display: flex;
-  }
-
   .itinerary-slot {
     grid-template-columns: 1fr;
     gap: 0.25rem;
