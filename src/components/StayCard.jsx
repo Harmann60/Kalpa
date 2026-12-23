@@ -1,16 +1,16 @@
 import { useState } from 'react';
 
-const FALLBACK_BG = 'linear-gradient(135deg, hsl(220, 10%, 14%) 0%, hsl(220, 10%, 18%) 100%)';
+const landscapes = ['kalpa.webp', 'aboutkalpa.png', 'flags.webp', 'dusk.webp', 'naryanitmeple.webp', 'kalpabg.jpg'];
 
 export default function StayCard({
     image,
+    index,
     type,
     badgeClass,
     title,
     desc,
     priceFrom,
     rating,
-    availability,
     isSelected,
     onViewDetails,
 }) {
@@ -18,16 +18,14 @@ export default function StayCard({
 
     return (
         <div className={`stay-card ${isSelected ? 'stay-card--selected' : ''}`}>
-            <div className="stay-img-wrap" style={imgFailed ? { background: FALLBACK_BG } : undefined}>
-                {!imgFailed && (
-                    <img
-                        src={image}
-                        alt={title}
-                        className="stay-img"
-                        loading="lazy"
-                        onError={() => setImgFailed(true)}
-                    />
-                )}
+            <div className="stay-img-wrap">
+                <img
+                    src={imgFailed ? '/asset/' + landscapes[index % landscapes.length] : image}
+                    alt=""
+                    className="stay-img"
+                    loading="lazy"
+                    onError={() => setImgFailed(true)}
+                />
                 <span className={`stay-badge ${badgeClass}`}>{type}</span>
                 {rating ? <span className="stay-rating-pill">★ {rating}</span> : null}
             </div>
@@ -38,7 +36,6 @@ export default function StayCard({
                             ₹{priceFrom.toLocaleString('en-IN')} <small>/ night</small>
                         </span>
                     ) : null}
-                    {availability ? <span className="stay-availability">{availability}</span> : null}
                 </div>
                 <h3 className="stay-title">{title}</h3>
                 <p className="stay-desc">{desc}</p>

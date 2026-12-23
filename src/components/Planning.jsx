@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import Accordion from './Accordion';
 import { trackEvent } from '../utils/analytics';
 
@@ -44,22 +45,16 @@ export default function Planning() {
         }
 
         setFormError('');
-        const openedWindow = window.open(provider.baseUrl, '_blank', 'noopener,noreferrer');
-        if (!openedWindow) {
-            setFormError('Popup was blocked by the browser. Please allow popups and try again.');
-            setFeedback('');
-            return;
-        }
-
-        setFeedback(`Opened ${provider.label} booking portal. Route from ${departure} to ${provider.hub}, then continue via NH5 to Kalpa.`);
+        window.open(provider.baseUrl, '_blank', 'noopener,noreferrer');
+        setFeedback(`Route from ${departure} to ${provider.hub}, then continue via NH5 to Kalpa.`);
         trackEvent('travel_search_opened', { mode, departure });
     };
 
     return (
         <section id="planning" className="section">
             <div className="container reveal">
-                <h2 className="text-gradient">Travel Logistics.</h2>
-                <p className="subtitle" style={{ marginBottom: "2rem" }}>Plan your ascent to the Kinnaur valley with essential details.</p>
+                <h2 className="text-gradient">Getting to Kalpa</h2>
+                <p className="subtitle">Compare travel options or <Link className="itinerary-jump" to="/planning#itinerary-builder">build your itinerary ↓</Link></p>
 
                 <div className="transport-grid">
                     <div className="logistics-panel accordion-wrapper">

@@ -27,7 +27,7 @@ export default function Accommodations() {
 
     const scrollSlider = (direction) => {
         if (!sliderRef.current) return;
-        sliderRef.current.scrollBy({ left: direction * 360, behavior: 'smooth' });
+        sliderRef.current.scrollBy({ left: direction * 360, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     };
 
     return (
@@ -35,8 +35,8 @@ export default function Accommodations() {
             <div className="container reveal">
                 <div className="stays-header-row">
                     <div>
-                        <h2 className="text-gradient">Stays & Hospitality.</h2>
-                        <p className="subtitle">Experience the warmth of Kinnauri hospitality.</p>
+                        <h2 className="text-gradient">Where to stay</h2>
+                        <p className="subtitle">Photos are illustrative. Check current prices and availability with the property.</p>
                     </div>
                     {filteredStays.length > 1 ? (
                         <div className="slider-controls" aria-label="Scroll stays">
@@ -67,6 +67,7 @@ export default function Accommodations() {
                                 key={type}
                                 type="button"
                                 className={`filter-pill ${typeFilter === type ? 'active' : ''}`}
+                                aria-pressed={typeFilter === type}
                                 onClick={() => setTypeFilter(type)}
                             >
                                 {type}
@@ -89,9 +90,10 @@ export default function Accommodations() {
                 {!isLoading && !error && filteredStays.length === 0 ? <p className="form-feedback">No stays found.</p> : null}
 
                 <div className="horizontal-slider" ref={sliderRef}>
-                    {filteredStays.map((stay) => (
+                    {filteredStays.map((stay, index) => (
                         <StayCard
                             key={stay.id}
+                            index={index}
                             image={stay.image}
                             type={stay.type}
                             badgeClass={stay.badgeClass}
@@ -99,7 +101,6 @@ export default function Accommodations() {
                             desc={stay.desc}
                             priceFrom={stay.priceFrom}
                             rating={stay.rating}
-                            availability={stay.availability}
                             isSelected={selectedStay?.id === stay.id}
                             onViewDetails={() => {
                                 trackEvent('stay_view_details', { stayId: stay.id });
@@ -124,7 +125,6 @@ export default function Accommodations() {
                         </div>
                         <p className="stay-desc">{selectedStay.desc}</p>
                         <p><strong>Starting Price:</strong> ₹{selectedStay.priceFrom.toLocaleString('en-IN')} / night</p>
-                        <p><strong>Availability:</strong> {selectedStay.availability}</p>
                         <p><strong>Guest Rating:</strong> {selectedStay.rating} / 5</p>
                         <div className="stay-actions">
                             <a
@@ -134,7 +134,7 @@ export default function Accommodations() {
                                 rel="noopener noreferrer"
                                 onClick={() => trackEvent('stay_booking_started', { stayId: selectedStay.id })}
                             >
-                                Book Now
+                                Check prices
                             </a>
                             <a
                                 className="btn-outline"

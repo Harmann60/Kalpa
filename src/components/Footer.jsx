@@ -5,7 +5,7 @@ import useContentData from '../hooks/useContentData';
 const LEGAL_COPY = {
     privacy: {
         title: 'Privacy Policy',
-        body: 'Kalpa Tourism does not sell or share visitor personal data. Any trip inquiry or newsletter email submitted through this site is used solely for responding to your travel questions or sharing seasonal Kalpa updates. External booking links (Booking.com, Airbnb, Zostel, MakeMyTrip, IRCTC, HRTC) are governed by their respective privacy policies.',
+        body: 'Kalpa Tourism does not sell or share visitor personal data. Any trip inquiry submitted through this site is used solely for responding to your travel questions. External booking links (Booking.com, Airbnb, Zostel, MakeMyTrip, IRCTC, HRTC) are governed by their respective privacy policies.',
     },
     terms: {
         title: 'Terms of Service',
@@ -21,32 +21,14 @@ export default function Footer() {
     const address = contacts.address || 'Tourism Information Desk, Kalpa, Kinnaur, Himachal Pradesh';
     const mapUrl = contacts.mapUrl || 'https://maps.google.com/?q=Kalpa+Kinnaur+Himachal+Pradesh';
 
-    const [newsletterEmail, setNewsletterEmail] = useState('');
-    const [newsletterFeedback, setNewsletterFeedback] = useState({ type: '', text: '' });
     const [legalDoc, setLegalDoc] = useState(null);
-
-    const handleNewsletterSubmit = (e) => {
-        e.preventDefault();
-        const trimmed = newsletterEmail.trim();
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
-            setNewsletterFeedback({ type: 'error', text: 'Please enter a valid email address.' });
-            return;
-        }
-        try {
-            localStorage.setItem('kalpaNewsletterEmail', trimmed);
-        } catch {
-            // Ignore storage quota / private mode errors
-        }
-        setNewsletterEmail('');
-        setNewsletterFeedback({ type: 'success', text: 'Subscribed! Seasonal Kalpa highlights saved for your inbox.' });
-    };
 
     return (
         <footer className="footer">
             <div className="footer-top">
                 <div className="container footer-top__grid">
                     <div className="footer-brand">
-                        <Link to="/" className="footer-logo text-gradient">Kalpa.</Link>
+                        <Link to="/" className="footer-logo text-gradient">Kalpa</Link>
                         <p className="footer-tagline">
                             Where the sacred Kinner Kailash touches the sky.
                         </p>
@@ -90,30 +72,14 @@ export default function Footer() {
                         </ul>
                     </div>
 
-                    <div className="footer-newsletter">
-                        <h4>Stay Connected</h4>
-                        <p>Get seasonal highlights, festival dates, and travel tips delivered to your inbox.</p>
-                        <form className="footer-newsletter__form" onSubmit={handleNewsletterSubmit} noValidate>
-                            <input
-                                type="email"
-                                placeholder="Your email address"
-                                aria-label="Email address for seasonal updates"
-                                value={newsletterEmail}
-                                onChange={(e) => setNewsletterEmail(e.target.value)}
-                                className="footer-newsletter__input"
-                            />
-                            <button type="submit" className="footer-newsletter__btn" aria-label="Subscribe to newsletter">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                    <line x1="5" y1="12" x2="19" y2="12" />
-                                    <polyline points="12 5 19 12 12 19" />
-                                </svg>
-                            </button>
-                        </form>
-                        {newsletterFeedback.text ? (
-                            <p className={`form-feedback ${newsletterFeedback.type === 'error' ? 'form-feedback-error' : 'form-feedback-success'}`} role="status">
-                                {newsletterFeedback.text}
-                            </p>
-                        ) : null}
+                    <div className="footer-links-group">
+                        <h4>Photography</h4>
+                        <ul>
+                            <li><a href="https://commons.wikimedia.org/wiki/File:View_of_Kalpa_Village,_Kinnaur,_Himachal_Pradesh.jpg">Village · Sidhant12sharma</a></li>
+                            <li><a href="https://commons.wikimedia.org/wiki/File:Kinnaur_Kailash_from_Kalpa_on_june_2015.jpg">Sunset · Goutam1962</a></li>
+                            <li><a href="https://commons.wikimedia.org/wiki/File:Kinnar_Kailash_range_at_Kalpa.jpg">Flags · Rahulraees</a></li>
+                            <li><a href="https://creativecommons.org/licenses/by-sa/4.0/">Resized and cropped · CC BY-SA 4.0</a></li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -137,7 +103,7 @@ export default function Footer() {
 
             <div className="footer-bottom">
                 <div className="container footer-bottom__inner">
-                    <p>&copy; {new Date().getFullYear()} Kalpa Tourism. All rights reserved.</p>
+                    <p>&copy; {new Date().getFullYear()} Kalpa Tourism. Photography licensed separately.</p>
                     <div className="footer-bottom__links">
                         <button type="button" className="footer-legal-btn" onClick={() => setLegalDoc(LEGAL_COPY.privacy)}>
                             Privacy Policy

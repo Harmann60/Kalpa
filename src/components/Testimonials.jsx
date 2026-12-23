@@ -7,8 +7,8 @@ export default function Testimonials() {
   return (
     <section id="testimonials" className="section">
       <div className="container reveal">
-        <h2>Traveler Stories.</h2>
-        <p className="subtitle">What real visitors say about their Kalpa experience.</p>
+        <h2>Traveler stories</h2>
+
         {isLoading ? <p className="form-feedback">Loading testimonials...</p> : null}
         {error ? <p className="form-feedback form-feedback-error">{error}</p> : null}
         <div className="events-grid">

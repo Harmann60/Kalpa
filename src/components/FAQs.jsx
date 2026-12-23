@@ -20,8 +20,8 @@ export default function FAQs() {
   return (
     <section id="faq" className="section" style={{ backgroundColor: 'var(--bg-surface)' }}>
       <div className="container reveal">
-        <h2 className="text-gradient">FAQs & Policies.</h2>
-        <p className="subtitle">Essential booking, permit, altitude, and travel answers before your trip.</p>
+        <h2 className="text-gradient">Travel questions</h2>
+
 
         {categories.length > 1 ? (
           <div className="filter-pills" style={{ marginTop: '1.5rem' }} role="group" aria-label="Filter FAQs by category">

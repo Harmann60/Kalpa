@@ -89,9 +89,8 @@ export default function KalpaMapExplorer() {
   return (
     <section id="ridge-map" className="section">
       <div className="container">
-        <span className="section-eyebrow">Orientation & Elevation</span>
-        <h2 className="text-gradient">Explore the Kalpa Ridge.</h2>
-        <p className="subtitle">Tap any landmark to inspect elevation, distance from Kalpa village, and trail guides.</p>
+        <h2 className="text-gradient">Along the ridge</h2>
+        <p className="subtitle">Select a place to see its elevation, distance from Kalpa and trail guide.</p>
 
         <div className="ridge-map-grid">
           <div className="ridge-map-canvas" role="region" aria-label="Interactive Kalpa Ridge elevation map">
@@ -169,6 +168,7 @@ export default function KalpaMapExplorer() {
               return (
                 <button
                   key={landmark.id}
+                  aria-label={landmark.name}
                   type="button"
                   className={`ridge-pin ${isActive ? 'active' : ''}`}
                   style={{ left: `${landmark.x}%`, top: `${landmark.y}%` }}

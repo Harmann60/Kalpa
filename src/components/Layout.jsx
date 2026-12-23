@@ -28,7 +28,7 @@ const ROUTE_META = {
     },
     '/reviews': {
         title: 'Traveler Stories | Kalpa Tourism',
-        description: 'Read verified traveler stories and tips from visitors to Kalpa and Kinnaur Valley.',
+        description: 'Read traveler stories and tips from visitors to Kalpa and Kinnaur Valley.',
     },
     '/planning': {
         title: 'Travel Planning & Routes | Kalpa Tourism',
@@ -49,7 +49,7 @@ function prefersReducedMotion() {
 }
 
 export default function Layout() {
-    const { pathname, hash } = useLocation();
+    const { pathname, hash, key } = useLocation();
     const lenisRef = useRef(null);
     const transitionRef = useRef(null);
 
@@ -77,7 +77,7 @@ export default function Layout() {
         if (prefersReducedMotion()) return undefined;
 
         const lenis = new Lenis({
-            duration: 1.2,
+            duration: 0.95,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
             smoothWheel: true,
         });
@@ -104,9 +104,9 @@ export default function Layout() {
             if (target) {
                 requestAnimationFrame(() => {
                     if (lenisRef.current) {
-                        lenisRef.current.scrollTo(target, { offset: -70 });
+                        lenisRef.current.scrollTo(target);
                     } else {
-                        target.scrollIntoView({ behavior: 'smooth' });
+                        target.scrollIntoView({ behavior: 'instant' });
                     }
                 });
                 ScrollTrigger.refresh();
@@ -120,7 +120,7 @@ export default function Layout() {
             window.scrollTo(0, 0);
         }
         ScrollTrigger.refresh();
-    }, [pathname, hash]);
+    }, [pathname, hash, key]);
 
     useEffect(() => {
         const onContentLoaded = () => ScrollTrigger.refresh();
@@ -168,7 +168,7 @@ export default function Layout() {
             const tl = gsap.timeline({ defaults: { ease: 'power3.inOut' } });
             tl.fromTo(el,
                 { opacity: 1, scaleY: 1 },
-                { opacity: 0, scaleY: 0, duration: 0.6, transformOrigin: 'top center' }
+                { opacity: 0, scaleY: 0, duration: 0.34, transformOrigin: 'top center' }
             );
         });
 

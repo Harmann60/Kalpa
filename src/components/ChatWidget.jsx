@@ -163,8 +163,8 @@ export default function ChatWidget() {
   const bubbleRef = useRef(null);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages]);
+    if (isOpen) messagesEndRef.current?.scrollIntoView({ behavior: 'instant', block: 'nearest' });
+  }, [messages, isOpen]);
 
   useEffect(() => {
     if (isOpen) {
@@ -321,7 +321,7 @@ export default function ChatWidget() {
         role="dialog"
         aria-modal="false"
         aria-label="KalpaGuide Tourism Assistant"
-        aria-hidden={!isOpen}
+        aria-hidden={!isOpen} inert={!isOpen} data-lenis-prevent=""
       >
         <div className="chat-panel-header">
           <div className="chat-panel-header-info">

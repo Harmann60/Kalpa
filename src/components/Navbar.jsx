@@ -1,72 +1,52 @@
-import { useState, useEffect } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import Arrow from './Arrow';
+
+const routes = [
+  ['/', 'Discover'], ['/experiences', 'Experiences'], ['/stays', 'Stays'],
+  ['/events', 'Festivals'], ['/contact', 'Contact'], ['/reviews', 'Traveler stories'], ['/faq', 'FAQs'],
+];
 
 export default function Navbar() {
-    const [scrolled, setScrolled] = useState(false);
-    const [mobileOpen, setMobileOpen] = useState(false);
+  const { pathname } = useLocation();
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const toggle = useRef(null);
 
-    const closeMobile = () => setMobileOpen(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 48);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-    useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 50);
-        };
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+  function close() {
+    setOpen(false);
+  }
 
-    useEffect(() => {
-        if (!mobileOpen) return undefined;
-        const handleKeyDown = (e) => {
-            if (e.key === 'Escape') {
-                setMobileOpen(false);
-            }
-        };
-        document.addEventListener('keydown', handleKeyDown);
-        return () => document.removeEventListener('keydown', handleKeyDown);
-    }, [mobileOpen]);
-
-    const navClass = ({ isActive }) => (isActive ? 'nav-link active' : 'nav-link');
-
-    return (
-        <nav className={`navbar ${scrolled ? 'scrolled' : ''}`} aria-label="Primary navigation">
-            <Link to="/" className="nav-logo text-gradient" onClick={closeMobile}>Kalpa.</Link>
-
-            <button
-                type="button"
-                className={`mobile-menu-btn ${mobileOpen ? 'open' : ''}`}
-                onClick={() => setMobileOpen((prev) => !prev)}
-                aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                aria-expanded={mobileOpen}
-                aria-controls="primary-nav-links"
-            >
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-
-            {mobileOpen && (
-                <div
-                    className="nav-backdrop"
-                    onClick={closeMobile}
-                    aria-hidden="true"
-                />
-            )}
-
-            <ul id="primary-nav-links" className={`nav-links ${mobileOpen ? 'mobile-open' : ''}`}>
-                <li><NavLink to="/" end className={navClass} onClick={closeMobile}>Home</NavLink></li>
-                <li><NavLink to="/experiences" className={navClass} onClick={closeMobile}>Experiences</NavLink></li>
-                <li><NavLink to="/events" className={navClass} onClick={closeMobile}>Events</NavLink></li>
-                <li><NavLink to="/stays" className={navClass} onClick={closeMobile}>Stays</NavLink></li>
-                <li><NavLink to="/reviews" className={navClass} onClick={closeMobile}>Reviews</NavLink></li>
-                <li><NavLink to="/planning" className={navClass} onClick={closeMobile}>Planning</NavLink></li>
-                <li><NavLink to="/faq" className={navClass} onClick={closeMobile}>FAQ</NavLink></li>
-                <li><NavLink to="/contact" className={navClass} onClick={closeMobile}>Contact</NavLink></li>
-            </ul>
-
-            <div className="nav-actions">
-                <Link to="/planning" className="btn-primary" onClick={closeMobile}>Plan Visit</Link>
-            </div>
-        </nav>
-    );
+  return (
+    <nav className={'mast' + (pathname === '/' && !scrolled && !open ? ' clear' : '')}
+      aria-label="Main" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) close(); }}
+      onKeyDown={e => {
+        if (open && e.key === 'Escape') { close(); toggle.current.focus(); }
+      }}>
+      <Link className="wordmark" to="/" onClick={close}>
+        <svg viewBox="0 0 56 38" width="48" fill="currentColor" aria-hidden="true">
+          <circle cx="39" cy="8" r="4" />
+          <path fillRule="evenodd" d="M0 33 20 3l12 18 8-11 16 23H0Zm7-4 13-20-2 9 5-1 8 12-11-7-3 4-2-3Zm26-5 7-9-2 7 4-1 6 8-8-4-4 4Z"/>
+        </svg>
+        Kalpa
+      </Link>
+      <button className="menu-toggle" ref={toggle} aria-expanded={open} aria-controls="routes"
+        aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
+        <span /><span />
+      </button>
+      <div className={'routes' + (open ? ' shown' : '')} id="routes" data-lenis-prevent="">
+        {routes.map(([to, name]) => (
+          <NavLink key={to} to={to} onClick={close}>{name}</NavLink>
+        ))}
+      </div>
+      <Link className="plan-link" to="/planning" onClick={close}>Plan your trip <Arrow angle={-45} size={18}/></Link>
+    </nav>
+  );
 }
